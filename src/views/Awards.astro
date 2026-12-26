@@ -1,5 +1,5 @@
 ---
-import { awards, certifications } from '../data';
+import { certifications } from '../data';
 import type { Lang } from '../i18n/ui';
 import { asset, available, formatMonth, useTranslations } from '../i18n/utils';
 import Base from '../layouts/Base.astro';
@@ -14,30 +14,8 @@ const certs = [...certifications].sort((a, b) => Number(b.featured) - Number(a.f
 ---
 
 <Base lang={lang} path="/awards/" title={t('awards.title')} description={t('awards.desc')}>
-  <section class="mb-10">
-    <h2 class="section-title">{t('awards.awards')}</h2>
-    <ul class="space-y-3">
-      {
-        awards.map((a) => (
-          <li class="grid gap-x-4 sm:grid-cols-[5.5rem_1fr]">
-            <time class="meta pt-0.5" datetime={a.date}>
-              {formatMonth(a.date, lang)}
-            </time>
-            <div>
-              <p class="font-semibold text-stone-900 dark:text-slate-100">{a.title[lang]}</p>
-              <p class="text-sm">{a.issuer}</p>
-              {a.details[lang] && (
-                <p class="text-sm text-stone-600 dark:text-slate-400">{a.details[lang]}</p>
-              )}
-            </div>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
   <section>
-    <h2 class="section-title">{t('awards.certs')}</h2>
+    <h2 class="sr-only">{t('awards.certs')}</h2>
     <ul class="grid gap-4 sm:grid-cols-2">
       {
         certs.map((c) => {

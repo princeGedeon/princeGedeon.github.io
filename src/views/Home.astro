@@ -1,8 +1,7 @@
 ---
 import PublicationItem from '../components/PublicationItem.astro';
-import ResearchDiagram from '../components/ResearchDiagram.astro';
+import Affiliations from '../components/Affiliations.astro';
 import SocialIcons from '../components/SocialIcons.astro';
-import GradIcon from '~icons/fa-solid/graduation-cap';
 import PinIcon from '~icons/fa-solid/map-marker-alt';
 import { news, profile, projects } from '../data';
 import type { Lang } from '../i18n/ui';
@@ -16,7 +15,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const selected = publications.filter((p) => p.selected);
+const selected = publications.filter((p) => p.selected && !p.isThesis);
 const cvs = (['en', 'fr'] as const).filter((l) => available(profile.cv[l]));
 const research = profile.research;
 const thesis = projects.find((p) => p.featured);
@@ -24,7 +23,9 @@ const thesis = projects.find((p) => p.featured);
 
 <Base lang={lang} path="/" switchable>
   <h1 class="only-sidebar sr-only">{profile.name}</h1>
-  <section class="only-hero mb-6 flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-8">
+  <section
+    class="only-hero mb-6 flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-8"
+  >
     {
       available(profile.photo) && (
         <img
@@ -32,20 +33,22 @@ const thesis = projects.find((p) => p.featured);
           alt={profile.name}
           width="176"
           height="176"
-          class="size-36 shrink-0 rounded-full border-2 border-gold/60 object-cover sm:size-44"
+          class="border-gold/60 size-36 shrink-0 rounded-full border-2 object-cover sm:size-44"
         />
       )
     }
     <div>
       <h1 class="text-3xl sm:text-4xl">{profile.name}</h1>
-      <p class="mt-1 text-lg text-stone-700 dark:text-slate-300">{profile.headline[lang]}</p>
-      <p class="meta mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
-        <span class="inline-flex items-center gap-1.5">
-          <GradIcon class="size-3.5" aria-hidden="true" />{profile.affiliation[lang]}
-        </span>
-        <span class="inline-flex items-center gap-1.5">
-          <PinIcon class="size-3.5" aria-hidden="true" />{profile.location[lang]}
-        </span>
+      <p class="mt-2 text-lg font-medium text-stone-800 dark:text-slate-100">
+        {profile.headline[lang]}
+      </p>
+      <div class="mt-4">
+        <Affiliations lang={lang} />
+      </div>
+      <p
+        class="mt-3 inline-flex items-center gap-1.5 font-sans text-sm text-stone-600 dark:text-slate-400"
+      >
+        <PinIcon class="size-3 shrink-0" aria-hidden="true" />{profile.location[lang]}
       </p>
       <div class="mt-3 flex flex-wrap items-center gap-3">
         <SocialIcons lang={lang} />
@@ -62,12 +65,16 @@ const thesis = projects.find((p) => p.featured);
 
   {
     profile.pro.terminal[lang] && (
-      <p class="pro-only pro-terminal" data-typewriter={profile.pro.terminal[lang]} aria-hidden="true">
+      <p
+        class="pro-only pro-terminal"
+        data-typewriter={profile.pro.terminal[lang]}
+        aria-hidden="true"
+      >
         <span data-typed />
       </p>
     )
   }
-  <section class="prose-tight mt-6">
+  <section class="prose-tight mt-6" data-intro>
     {profile.bio[lang].map((para) => <p set:html={para} />)}
     <ul class="mt-4 flex flex-wrap gap-1.5" aria-label={t('home.interests')}>
       {profile.pillars.map((p) => <li class="tag">{p[lang]}</li>)}
@@ -76,28 +83,33 @@ const thesis = projects.find((p) => p.featured);
 
   {
     research && (
-      <section class="mt-10" aria-labelledby="research-heading">
+      <section class="mt-14" aria-labelledby="research-heading" data-intro>
         <h2 id="research-heading" class="section-title">
           {research.heading[lang]}
         </h2>
-        <blockquote class="research-question">{research.question[lang]}</blockquote>
-        <div class="mt-6">
-          <ResearchDiagram labels={research.diagram} lang={lang} />
-        </div>
-        <div class="prose-tight mt-6">
-          {research.paragraphs[lang].map((para) => (
-            <p set:html={para} />
-          ))}
-        </div>
+        <p class="research-title" lang="en">
+          {research.title.en}
+        </p>
+        <p class="meta mt-2">{research.context[lang]}</p>
+        <p class="mt-3">{research.summary[lang]}</p>
+        <p class="mt-3 text-sm">
+          <a class="link-arrow" href={localizePath('/research/', lang)}>
+            {t('home.moreResearch')}
+          </a>
+        </p>
       </section>
     )
   }
 
   {
     thesis && (
-      <section class="mt-10">
+      <section class="mt-14">
         <h2 class="section-title">{t('home.featured')}</h2>
-        <a href={localizePath(`/projects/#${thesis.id}`, lang)} class="featured-card">
+        <a
+          href={localizePath(`/projects/#${thesis.id}`, lang)}
+          class="featured-card group"
+          data-reveal
+        >
           {available(thesis.figure) && (
             <img
               src={asset(thesis.figure)}
@@ -113,24 +125,27 @@ const thesis = projects.find((p) => p.featured);
           </p>
           <p class="meta mt-0.5">{thesis.context[lang]}</p>
           <p class="mt-2 text-stone-700 dark:text-slate-300">{thesis.summary[lang]}</p>
+          <span class="link-arrow text-accent dark:text-accent-dark mt-2 text-sm">
+            {t('home.viewProject')}
+          </span>
         </a>
       </section>
     )
   }
 
-  <section class="mt-10">
+  <section class="mt-14">
     <h2 class="section-title">{t('home.interests')}</h2>
-    <ul class="grid list-disc gap-x-8 gap-y-1 pl-5 text-sm sm:grid-cols-2">
+    <ul class="marker:text-copper grid list-[square] gap-x-8 gap-y-1 pl-5 text-sm sm:grid-cols-2">
       {profile.researchInterests.map((i) => <li>{i[lang]}</li>)}
     </ul>
   </section>
 
-  <section class="mt-10">
+  <section class="mt-14">
     <h2 class="section-title">{t('home.news')}</h2>
-    <ul class="space-y-2 text-sm">
+    <ul class="space-y-3 border-l-2 border-stone-200 text-sm dark:border-slate-700">
       {
         news.map((n) => (
-          <li class="grid gap-x-4 sm:grid-cols-[5.5rem_1fr]">
+          <li class="before:bg-copper relative grid gap-x-4 pl-5 before:absolute before:top-2 before:-left-[5px] before:size-2 before:rotate-45 sm:grid-cols-[5.5rem_1fr]">
             <time class="meta pt-0.5" datetime={n.date}>
               {formatMonth(n.date, lang)}
             </time>
@@ -151,7 +166,9 @@ const thesis = projects.find((p) => p.featured);
           ))}
         </ol>
         <p class="mt-4 text-sm">
-          <a href={localizePath('/publications/', lang)}>{t('home.allPubs')} →</a>
+          <a class="link-arrow" href={localizePath('/publications/', lang)}>
+            {t('home.allPubs')}
+          </a>
         </p>
       </section>
     )

@@ -1,32 +1,45 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/fraunces/opsz.css';
 
 /* Dark mode follows [data-theme='dark'] on <html>, set before first paint in Base.astro.
    `dark:` utilities are mapped onto that attribute. */
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 @theme {
-  --font-sans:
-    Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
-    sans-serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono:
     'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
-  /* Headings, the name and the research question: an academic serif that pairs with Inter. */
-  --font-serif: 'Source Serif 4', ui-serif, Georgia, Cambria, 'Times New Roman', serif;
-  /* Signature gold (matches the photo). `gold` = decoration, `accent` = readable link text on white. */
-  --color-gold: #f3a918;
-  --color-accent: #8a5a00;
-  --color-accent-dark: #f3a918;
-  /* Dark mode uses `slate-*`: remapped to warm, earthy neutrals. */
-  --color-slate-100: #f2f0ec;
-  --color-slate-200: #e4e1db;
-  --color-slate-300: #d2cec7;
-  --color-slate-400: #a19c94;
-  --color-slate-500: #79746d;
-  --color-slate-600: #57534d;
-  --color-slate-700: #393632;
-  --color-slate-800: #24221f;
-  --color-slate-900: #191816;
-  /* Larger reading sizes site-wide. */
+  --font-serif: 'Fraunces Variable', ui-serif, Georgia, Cambria, 'Times New Roman', serif;
+
+  /* Near-monochrome palette with one deep-green accent. Token names are historical:
+     gold/copper = the accent used for rules and highlights, ccent = link text. */
+  --color-gold: #2f7d5f;
+  --color-copper: #2f7d5f;
+  --color-accent: #1f6b4f;
+  --color-accent-dark: #7fcca8;
+  --color-navy: #111213;
+
+  --color-stone-50: #fafaf9;
+  --color-stone-100: #f2f2f0;
+  --color-stone-200: #e4e4e1;
+  --color-stone-300: #cdcdc9;
+  --color-stone-500: #6f706c;
+  --color-stone-600: #535450;
+  --color-stone-700: #3a3b38;
+  --color-stone-800: #262725;
+  --color-stone-900: #171817;
+
+  /* Dark neutrals: plain greys, no tint. */
+  --color-slate-100: #f1f2f2;
+  --color-slate-200: #dcdedf;
+  --color-slate-300: #c3c6c8;
+  --color-slate-400: #979b9e;
+  --color-slate-500: #6d7175;
+  --color-slate-600: #4d5155;
+  --color-slate-700: #34373a;
+  --color-slate-800: #25272a;
+  --color-slate-900: #1b1d1f;
   --text-xs: 0.8125rem;
   --text-sm: 1rem;
   --text-sm--line-height: 1.6;
@@ -41,26 +54,26 @@
     color-scheme: dark;
   }
   body {
-    @apply bg-white font-sans text-[17px] leading-relaxed text-stone-800 antialiased dark:bg-[#121110] dark:text-slate-300;
+    @apply bg-stone-50 font-sans text-[17px] leading-relaxed text-stone-800 antialiased dark:bg-[#141516] dark:text-slate-300;
+    overflow-x: clip;
   }
   h1,
   h2,
   h3 {
     @apply font-serif font-semibold tracking-tight text-stone-900 dark:text-slate-100;
+    font-optical-sizing: auto;
   }
   a {
-    @apply text-accent underline-offset-2 hover:underline dark:text-accent-dark;
+    @apply text-accent decoration-accent/35 hover:decoration-accent dark:text-accent-dark dark:decoration-accent-dark/40 dark:hover:decoration-accent-dark underline decoration-1 underline-offset-[3px] transition-[color,text-decoration-color] duration-150;
   }
   :focus-visible {
-    @apply rounded-sm outline-2 outline-offset-2 outline-accent dark:outline-accent-dark;
+    @apply outline-accent dark:outline-accent-dark rounded-sm outline-2 outline-offset-2;
   }
   strong {
     @apply font-semibold text-stone-900 dark:text-slate-100;
   }
-  /* Kente-inspired weave that also reads as a node grid — dark mode only, very faint. */
-  [data-theme='dark'] body > header,
-  [data-theme='dark'] body > footer {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' fill='none' stroke='%23f3a918' stroke-opacity='.07'%3E%3Cpath d='M0 12h48M0 36h48M12 0v48M36 0v48'/%3E%3Crect x='18' y='18' width='12' height='12'/%3E%3Cpath d='M0 0l12 12M36 36l12 12M48 0L36 12M12 36L0 48'/%3E%3Cg fill='%23f3a918' fill-opacity='.12' stroke='none'%3E%3Ccircle cx='12' cy='12' r='1.5'/%3E%3Ccircle cx='36' cy='12' r='1.5'/%3E%3Ccircle cx='12' cy='36' r='1.5'/%3E%3Ccircle cx='36' cy='36' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
+  ::selection {
+    background: color-mix(in srgb, var(--color-gold) 35%, transparent);
   }
 }
 
@@ -72,36 +85,91 @@ html:not([data-layout='hero']) .only-hero {
 html[data-layout='hero'] .home-grid {
   display: block !important;
 }
+/* Home opening sequence (IntroAnimation.astro): blocks stay hidden until GSAP takes over. */
+html.intro [data-intro] {
+  visibility: hidden;
+}
 
 @layer components {
-  .section-title {
-    @apply relative mb-4 border-b border-stone-200 pb-1.5 text-xl dark:border-slate-700;
+  /* ONE rule: colour its existing border under the robot, never draw a second line. */
+  .section-title,
+  [data-robot-rule] {
+    --section-rule: var(--color-stone-300);
+    --section-active: var(--color-accent);
+    border-image-source: linear-gradient(
+      90deg,
+      var(--section-rule) 0%,
+      var(--section-rule) var(--robot-start, 0%),
+      var(--section-active) var(--robot-start, 0%),
+      var(--section-active) var(--robot-end, 0%),
+      var(--section-rule) var(--robot-end, 0%),
+      var(--section-rule) 100%
+    );
+    border-image-slice: 1;
   }
-  .section-title::after {
+  .section-title {
+    @apply relative mb-5 border-b pb-3 text-[1.35rem];
+  }
+  [data-theme='dark'] .section-title,
+  [data-theme='dark'] [data-robot-rule] {
+    --section-rule: var(--color-slate-500);
+    --section-active: var(--color-accent-dark);
+  }
+  [data-theme='dark'] [data-nav-rule] {
+    background: var(--color-accent-dark);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--color-accent-dark) 70%, transparent);
+  }
+  /* Navbar: the underline draws itself on hover. */
+  .nav-link {
+    @apply relative;
+  }
+  .nav-link::after {
     content: '';
-    @apply absolute -bottom-px left-0 h-0.5 w-10 bg-gold;
+    @apply bg-copper absolute -bottom-1 left-0 h-0.5 w-full origin-left scale-x-0;
+    transition: transform 0.25s ease-out;
+  }
+  .nav-link:hover::after {
+    transform: scaleX(1);
   }
   .meta {
     @apply font-mono text-[13px] text-stone-500 dark:text-slate-400;
   }
   .badge {
-    @apply inline-flex cursor-pointer items-center rounded border border-stone-300 px-2 py-0.5 font-mono text-[12.5px] leading-5 text-stone-700 no-underline select-none hover:border-gold hover:text-accent hover:no-underline dark:border-slate-600 dark:text-slate-300 dark:hover:text-accent-dark;
+    @apply border-accent/45 text-accent hover:border-accent hover:bg-accent dark:border-accent-dark/45 dark:text-accent-dark dark:hover:bg-accent-dark dark:hover:text-navy inline-flex cursor-pointer items-center gap-1 rounded-md border bg-white px-2 py-0.5 font-mono text-[12.5px] leading-5 no-underline transition-[background-color,color,border-color,transform] duration-150 select-none hover:-translate-y-px hover:text-white hover:no-underline dark:bg-white/[0.03];
   }
   .tag {
-    @apply inline-block rounded bg-gold/10 px-2 py-0.5 font-mono text-[12.5px] text-stone-800 dark:text-slate-200;
+    @apply inline-block cursor-default rounded bg-stone-100 px-2 py-0.5 font-mono text-[12.5px] text-stone-700 dark:bg-slate-800 dark:text-slate-300;
   }
   .prose-tight p + p {
     @apply mt-3;
   }
-  /* The one emphasised element on the home page: the central research question. */
-  .research-question {
-    @apply mt-2 border-l-[3px] border-gold py-1 pl-5 font-serif text-[1.3rem] leading-snug font-medium text-pretty text-stone-900 sm:text-[1.45rem] dark:text-slate-100;
+  /* Arrow that slides forward on hover, for links that lead somewhere. */
+  .link-arrow {
+    @apply inline-flex items-center gap-1.5 font-medium no-underline hover:underline;
+  }
+  .link-arrow::after {
+    content: '→';
+    @apply transition-transform duration-200;
+  }
+  .link-arrow:hover::after {
+    transform: translateX(4px);
+  }
+  /* The one emphasised element: the doctoral research title. */
+  .research-title {
+    @apply border-copper mt-2 border-l-[3px] py-1 pl-5 font-serif text-[1.4rem] leading-snug font-medium text-pretty text-stone-900 sm:text-[1.65rem] dark:text-slate-100;
   }
   .featured-card {
     @apply block rounded-lg text-inherit no-underline hover:no-underline;
   }
-  .featured-card:hover img {
-    @apply border-gold;
+  .featured-card img,
+  .project-figure {
+    @apply transition-[transform,border-color,box-shadow] duration-300;
+  }
+  .featured-card:hover img,
+  .project-figure:hover {
+    @apply border-copper;
+    transform: scale(1.012);
+    box-shadow: 0 10px 30px -12px color-mix(in srgb, var(--color-copper) 45%, transparent);
   }
   .featured-card:focus-visible {
     @apply outline-offset-4;
@@ -111,5 +179,13 @@ html[data-layout='hero'] .home-grid {
   }
   details > summary::-webkit-details-marker {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
   }
 }

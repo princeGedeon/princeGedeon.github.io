@@ -1,0 +1,31 @@
+---
+import AwardsList from '../components/AwardsList.astro';
+import EducationList from '../components/EducationList.astro';
+import type { Lang } from '../i18n/ui';
+import { localizePath, useTranslations } from '../i18n/utils';
+import Base from '../layouts/Base.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<Base lang={lang} path="/education/" title={t('education.title')} description={t('education.desc')}>
+  <EducationList lang={lang} />
+
+  <section class="mt-12">
+    <h2 class="section-title">{t('awards.awards')}</h2>
+    <AwardsList lang={lang} />
+  </section>
+
+  <section class="mt-12">
+    <h2 class="section-title">{t('education.certs')}</h2>
+    <p class="text-sm">
+      {t('education.certsDesc')}
+      <a href={localizePath('/awards/', lang)}>{t('nav.awards')}</a>
+    </p>
+  </section>
+</Base>

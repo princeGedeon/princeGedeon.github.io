@@ -1,5 +1,75 @@
 # Customization Guide
 
+## Cloudflare Web Analytics
+
+`src/config/site.ts` → `analytics.cloudflareToken` enables the Cloudflare beacon
+on every page using `Base.astro`, in both languages. Set it to an empty string to
+disable it. The shared layout loads the supplied external module once per page,
+before `</body>`, without bundling it. Deploy the site to collect live visits.
+
+## Academic identity and affiliation links
+
+Edit `src/data/profile.json` → `affiliationLinks` to update the institution, team
+and doctoral-school links. Each entry has an `id` (`university`, `team`,
+`doctoral-school`), a bilingual `label` and an absolute `url`, validated at build
+time in `src/data/index.ts`. The shared `Affiliations.astro` component displays
+them in the profile sidebar and the alternative home hero. They use regular
+body typography, not muted monospace metadata; the location remains secondary.
+No additional animation or affiliation logos are loaded.
+
+## Academic site: decorative robot companions
+
+The current personal site uses `src/components/RobotPath.astro` for the SVG artwork,
+`src/scripts/robot-companion.ts` for its behaviour and `src/utils/robot-motion.ts`
+for collision-checked routes. `Base.astro` selects one model per page.
+
+- Robot positions are explicitly initialized even on pages with no scroll range.
+- Text is measured line by line; links, controls, media and the profile column are
+  protected as whole elements. Both outbound and return routes are checked.
+- After six seconds of inactivity, the robot may greet the reader next to a reachable
+  section title. It finishes that same crossing to rest on the opposite margin.
+- Horizontal crossings are restricted to **existing section rules**. The robot lifts
+  over the title words and lands on the rule; if the jump is obstructed it stays in
+  its margin. There is no generic path-finding through paragraphs.
+- There are **no dotted guides or horizontal overlay paths**. The
+  existing bottom border is coloured with a CSS border gradient (`--robot-start`,
+  `--robot-end`) behind the robot and erased as it retraces the same crossing.
+  Titles do not have a second pseudo-element line. Project cards reuse their
+  existing bottom separators in the same way.
+- Only in the outer margins, a fine continuous green line records the vertical
+  distance already travelled. It stays at rest and shrinks on the reverse journey;
+  returning to the top erases it entirely. There is no timer, fading gradient or
+  dashed guide. The lines do not extend across separators, jumps or the content
+  column. Light and dark themes use the same accent as the existing title rules.
+- Short 10px-radius corner connectors join those vertical marks to the endpoints
+  of existing section rules. They stay entirely in the margins (never over a
+  title border or its text), paint with the robot's progress and erase in reverse.
+- At scroll position zero the robot starts at the top of the content. During scroll
+  it follows the section in the viewport (not the total route length). Scroll motion
+  has a short ease-out, separate from the slower idle greeting, so successive wheel
+  events cannot leave the robot stalled off screen.
+- The companion is hidden below 768px and for `prefers-reduced-motion: reduce`.
+  A second margin is used only when there is sufficient viewport space.
+- The safety check uses live browser bounds during SVG gestures and layout changes.
+
+Regression checks:
+
+```powershell
+corepack yarn test src/utils/robot-motion.test.ts
+corepack yarn build
+# In a separate terminal:
+corepack yarn astro preview --port 4400
+# Then (requires Playwright Chromium: corepack yarn playwright install chromium):
+node scripts/check-robot.mjs
+```
+
+The browser check rejects separate SVG tracks and duplicate title rules. It samples
+initial positions, downward/upward scrolling, pauses and
+interrupted returns in EN/FR, light/dark, and checks narrow layouts and reduced motion.
+It stores screenshots and a JSON report in the approved OpenCode temporary directory.
+
+---
+
 This guide walks through every aspect of personalizing your as-folio site.
 
 ---
@@ -822,6 +892,7 @@ When `'sticky'`, the body automatically gains `padding-bottom` to prevent page c
 - `src/data/profile.json` → `seo`: `keywords` (meta keywords), `googleVerification` (Google Search Console code, empty = disabled), `alumniOf` (JSON-LD `Person`).
 - `src/data/teaching.json` → `language`: `["fr"]`, `["en"]` or both — shown as a "Taught in …" tag. Courses are grouped by year.
 - `src/data/projects.json` → `pdf`: path in `public/` (e.g. a thesis) — adds a **PDF** badge when the file exists.
+- `src/data/projects.json` → `download`: public releases/installer URL (e.g. GitHub `…/releases`) — adds a localized **Download** / **Télécharger** badge. Keep it empty to hide the badge; unpublished releases can be anticipated here before the first build is uploaded.
 - Theme colour and font sizes live in `src/styles/global.css` (`@theme`).
 - `src/data/profile.json` → `homeLayout`: `"sidebar"` (default, classic photo on the side) or `"hero"` (large photo on top). Add `?dev=1` to the URL to preview the other layout.
 - Colours: `--color-gold` (decoration) and `--color-accent` / `--color-accent-dark` (link text) in `src/styles/global.css`. Light mode is the default; dark mode uses warm neutrals (remapped `slate-*`) and a faint kente-style pattern in the header/footer.

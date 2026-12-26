@@ -5,23 +5,33 @@ export const defaultLang: Lang = 'en';
 /** Site routes, without language prefix. Order = navbar order. */
 export const routes = [
   { key: 'about', path: '/' },
+  { key: 'research', path: '/research/' },
   { key: 'publications', path: '/publications/' },
-  { key: 'talks', path: '/talks/' },
-  { key: 'awards', path: '/awards/' },
   { key: 'projects', path: '/projects/' },
-  { key: 'teaching', path: '/teaching/' },
+  { key: 'experience', path: '/experience/' },
+  { key: 'education', path: '/education/' },
   { key: 'cv', path: '/cv/' },
   { key: 'contact', path: '/contact/' },
+] as const;
+
+/** Pages kept online but not in the navbar (linked from related pages and the footer). */
+export const secondaryRoutes = [
+  { key: 'talks', path: '/talks/' },
+  { key: 'teaching', path: '/teaching/' },
+  { key: 'awards', path: '/awards/' },
 ] as const;
 
 export type RouteKey = (typeof routes)[number]['key'];
 
 export const ui = {
   en: {
-    'nav.about': 'About',
+    'nav.about': 'Home',
+    'nav.research': 'Research',
+    'nav.experience': 'Experience',
+    'nav.education': 'Education',
     'nav.publications': 'Publications',
     'nav.talks': 'Talks',
-    'nav.awards': 'Awards',
+    'nav.awards': 'Certifications',
     'nav.projects': 'Projects',
     'nav.teaching': 'Teaching',
     'nav.cv': 'CV',
@@ -37,9 +47,27 @@ export const ui = {
     'home.featured': 'Master’s thesis',
     'home.allNews': 'All news',
     'home.allPubs': 'All publications',
+    'home.moreResearch': 'Research',
+    'home.viewProject': 'View project',
+
+    'research.title': 'Research',
+    'research.desc': 'Doctoral research and research interests.',
+    'research.interests': 'Research interests',
+    'research.previous': 'Previous research',
+    'research.previousDesc': 'Projects carried out before the PhD.',
+
+    'experience.title': 'Experience',
+    'experience.desc': 'Research, industry and teaching experience.',
+    'experience.teaching': 'Teaching',
+    'experience.talks': 'Talks',
+
+    'education.title': 'Education',
+    'education.desc': 'Degrees, scholarships and distinctions.',
+    'education.certs': 'Certifications',
+    'education.certsDesc': 'Certified training is listed on a separate page.',
 
     'pub.title': 'Publications',
-    'pub.desc': 'Peer-reviewed publications and preprints.',
+    'pub.desc': 'Publications and theses.',
     'pub.abstract': 'Abstract',
     'pub.bibtex': 'BibTeX',
     'pub.pdf': 'PDF',
@@ -49,6 +77,8 @@ export const ui = {
     'pub.copy': 'Copy',
     'pub.copied': 'Copied',
     'pub.empty': 'No publications yet.',
+    'pub.peer': 'Peer-reviewed publications',
+    'pub.theses': 'Theses & research reports',
 
     'talks.title': 'Talks',
     'talks.desc': 'Presentations, defenses and invited talks.',
@@ -56,8 +86,8 @@ export const ui = {
     'talks.video': 'Video',
     'talks.empty': 'No talks yet.',
 
-    'awards.title': 'Awards & Certifications',
-    'awards.desc': 'Scholarships, academic honors and certified training.',
+    'awards.title': 'Certifications',
+    'awards.desc': 'Certified training and earlier awards.',
     'awards.awards': 'Awards & Honors',
     'awards.certs': 'Certifications',
     'cert.verify': 'Verify',
@@ -69,6 +99,7 @@ export const ui = {
     'projects.title': 'Projects',
     'projects.desc': 'Research projects and open-source systems.',
     'projects.code': 'Code',
+    'projects.download': 'Download',
     'projects.video': 'Video',
     'projects.paper': 'Paper',
     'projects.other': 'Other projects',
@@ -113,9 +144,12 @@ export const ui = {
   },
   fr: {
     'nav.about': 'Accueil',
+    'nav.research': 'Recherche',
+    'nav.experience': 'Expérience',
+    'nav.education': 'Formation',
     'nav.publications': 'Publications',
     'nav.talks': 'Exposés',
-    'nav.awards': 'Distinctions',
+    'nav.awards': 'Certifications',
     'nav.projects': 'Projets',
     'nav.teaching': 'Enseignement',
     'nav.cv': 'CV',
@@ -131,9 +165,27 @@ export const ui = {
     'home.featured': 'Mémoire de Master',
     'home.allNews': 'Toutes les actualités',
     'home.allPubs': 'Toutes les publications',
+    'home.moreResearch': 'Recherche',
+    'home.viewProject': 'Voir le projet',
+
+    'research.title': 'Recherche',
+    'research.desc': 'Recherche doctorale et thèmes de recherche.',
+    'research.interests': 'Thèmes de recherche',
+    'research.previous': 'Recherches antérieures',
+    'research.previousDesc': 'Projets menés avant le doctorat.',
+
+    'experience.title': 'Expérience',
+    'experience.desc': 'Expériences de recherche, en entreprise et d’enseignement.',
+    'experience.teaching': 'Enseignement',
+    'experience.talks': 'Exposés',
+
+    'education.title': 'Formation',
+    'education.desc': 'Diplômes, bourses et distinctions.',
+    'education.certs': 'Certifications',
+    'education.certsDesc': 'Les formations certifiantes figurent sur une page dédiée.',
 
     'pub.title': 'Publications',
-    'pub.desc': 'Publications évaluées par les pairs et prépublications.',
+    'pub.desc': 'Publications et mémoires.',
     'pub.abstract': 'Résumé',
     'pub.bibtex': 'BibTeX',
     'pub.pdf': 'PDF',
@@ -143,6 +195,8 @@ export const ui = {
     'pub.copy': 'Copier',
     'pub.copied': 'Copié',
     'pub.empty': 'Aucune publication pour le moment.',
+    'pub.peer': 'Publications évaluées par les pairs',
+    'pub.theses': 'Mémoires & rapports de recherche',
 
     'talks.title': 'Exposés',
     'talks.desc': 'Présentations, soutenances et exposés invités.',
@@ -150,8 +204,8 @@ export const ui = {
     'talks.video': 'Vidéo',
     'talks.empty': 'Aucun exposé pour le moment.',
 
-    'awards.title': 'Distinctions & certifications',
-    'awards.desc': 'Bourses, distinctions académiques et formations certifiantes.',
+    'awards.title': 'Certifications',
+    'awards.desc': 'Formations certifiantes et distinctions.',
     'awards.awards': 'Distinctions',
     'awards.certs': 'Certifications',
     'cert.verify': 'Vérifier',
@@ -163,6 +217,7 @@ export const ui = {
     'projects.title': 'Projets',
     'projects.desc': 'Projets de recherche et systèmes open source.',
     'projects.code': 'Code',
+    'projects.download': 'Télécharger',
     'projects.video': 'Vidéo',
     'projects.paper': 'Article',
     'projects.other': 'Autres projets',

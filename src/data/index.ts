@@ -33,9 +33,21 @@ const profileSchema = z.object({
   shortName: z.string(),
   headline: L,
   affiliation: L,
+  /** Institution, research team and doctoral-school links displayed with the identity. */
+  affiliationLinks: z
+    .array(
+      z.object({
+        id: z.enum(['university', 'team', 'doctoral-school']),
+        label: L,
+        url: z.url(),
+      }),
+    )
+    .optional()
+    .default([]),
   location: L,
   photo: z.string(),
   email: z.object({ user: z.string(), domain: z.string() }),
+  /** Short professional description, used for meta descriptions and the contact page. */
   seeking: L,
   cv: L,
   socials: z.array(
@@ -63,23 +75,13 @@ const profileSchema = z.object({
   showReferences: z.boolean().default(false),
   /** Experimental ?pro=1 / ?pro=2 looks: phrases for the typewriter line, separated by "|". */
   pro: z.object({ terminal: L }).default({ terminal: { en: '', fr: '' } }),
-  /** Research statement shown on the home page: central question, short paragraphs and diagram labels. */
+  /** Doctoral research: official title and a short description only. */
   research: z
     .object({
       heading: L,
-      question: L,
-      paragraphs: LList,
-      diagram: z.object({
-        top: L,
-        topSub: L,
-        down: L,
-        up: L,
-        controller: L,
-        drone: L,
-        ground: L,
-        link: L,
-        caption: L,
-      }),
+      title: L,
+      summary: L,
+      context: L,
     })
     .optional(),
   /** Home layout: 'sidebar' (classic, photo on the side) or 'hero' (large photo on top). Preview the other with ?dev=1. */
@@ -108,6 +110,8 @@ const projectsSchema = z.array(
     highlights: LList,
     tags: z.array(z.string()),
     repo: z.string().default(''),
+    /** Public download page (releases, installer); shown as a "Download" badge. */
+    download: z.string().default(''),
     paper: z.string().optional(),
     /** Local path or URL to a PDF (thesis, report). */
     pdf: z.string().default(''),

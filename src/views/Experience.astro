@@ -1,0 +1,57 @@
+---
+import ExperienceList from '../components/ExperienceList.astro';
+import { talks, teaching } from '../data';
+import type { Lang } from '../i18n/ui';
+import { formatMonth, localizePath, useTranslations } from '../i18n/utils';
+import Base from '../layouts/Base.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<Base lang={lang} path="/experience/" title={t('experience.title')} description={t('experience.desc')}>
+  <ExperienceList lang={lang} />
+
+  {
+    teaching.length > 0 && (
+      <section class="mt-12">
+        <h2 class="section-title">{t('experience.teaching')}</h2>
+        <ul class="space-y-2 text-sm">
+          {teaching.map((c) => (
+            <li class="grid gap-x-4 sm:grid-cols-[8.5rem_1fr]">
+              <span class="meta pt-0.5">{formatMonth(c.date, lang)}</span>
+              <span>
+                <a href={localizePath(`/teaching/${c.id}/`, lang)}>{c.title[lang]}</a>, {c.institution}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    talks.length > 0 && (
+      <section class="mt-12">
+        <h2 class="section-title">{t('experience.talks')}</h2>
+        <ul class="space-y-2 text-sm">
+          {talks.map((k) => (
+            <li class="grid gap-x-4 sm:grid-cols-[8.5rem_1fr]">
+              <span class="meta pt-0.5">{formatMonth(k.date, lang)}</span>
+              <span>
+                {k.title[lang]}, {k.event[lang]}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-3 text-sm">
+          <a href={localizePath('/talks/', lang)}>{t('nav.talks')}</a>
+        </p>
+      </section>
+    )
+  }
+</Base>

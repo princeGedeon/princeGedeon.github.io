@@ -1,0 +1,78 @@
+---
+import { profile, projects } from '../data';
+import type { Lang } from '../i18n/ui';
+import { localizePath, useTranslations } from '../i18n/utils';
+import Base from '../layouts/Base.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const research = profile.research;
+const previous = projects.filter((p) => p.featured);
+---
+
+<Base lang={lang} path="/research/" title={t('research.title')} description={t('research.desc')}>
+  {
+    research && (
+      <section aria-labelledby="doctoral">
+        <h2 id="doctoral" class="section-title">
+          {research.heading[lang]}
+        </h2>
+        <p class="research-title" lang="en">
+          {research.title.en}
+        </p>
+        {lang !== 'en' && <p class="meta mt-1">{research.title[lang]}</p>}
+        <p class="meta mt-2">{research.context[lang]}</p>
+        <p class="mt-4 max-w-prose">{research.summary[lang]}</p>
+      </section>
+    )
+  }
+
+  <section class="mt-12">
+    <h2 class="section-title">{t('research.interests')}</h2>
+    <ul class="grid gap-x-10 gap-y-4 sm:grid-cols-2">
+      {
+        profile.researchInterests.map((i) => (
+          <li>
+            <p class="font-semibold text-stone-900 dark:text-slate-100">{i[lang]}</p>
+            {i.children && (
+              <ul class="mt-1 list-disc pl-5 text-sm text-stone-600 dark:text-slate-400">
+                {i.children.map((c) => (
+                  <li>{c[lang]}</li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  {
+    previous.length > 0 && (
+      <section class="mt-12">
+        <h2 class="section-title">{t('research.previous')}</h2>
+        <p class="meta -mt-2 mb-4">{t('research.previousDesc')}</p>
+        <ul class="space-y-4">
+          {previous.map((p) => (
+            <li>
+              <a
+                href={localizePath(`/projects/#${p.id}`, lang)}
+                class="font-semibold text-stone-900 dark:text-slate-100"
+              >
+                {p.title[lang]}
+              </a>
+              <p class="meta">
+                {p.context[lang]} · {p.period}
+              </p>
+              <p class="mt-1 text-sm">{p.summary[lang]}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</Base>

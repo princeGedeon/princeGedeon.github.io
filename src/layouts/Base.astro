@@ -3,9 +3,12 @@ import '../styles/global.css';
 import '../styles/pro.css';
 
 import Footer from '../components/Footer.astro';
+import IntroAnimation from '../components/IntroAnimation.astro';
 import Navbar from '../components/Navbar.astro';
+import RobotPath from '../components/RobotPath.astro';
 import ProEffects from '../components/ProEffects.astro';
 import Sidebar from '../components/Sidebar.astro';
+import { siteConfig } from '../config/site';
 import { profile } from '../data';
 import { defaultLang, type Lang, languages } from '../i18n/ui';
 import { localizePath, useTranslations } from '../i18n/utils';
@@ -23,6 +26,14 @@ interface Props {
 }
 
 const { lang, path, title, description, sidebar = true, switchable = false } = Astro.props;
+// One travelling robot per page: mobile robot on Home and Research, drone on Projects, humanoid elsewhere.
+const robot = !sidebar
+  ? null
+  : path === '/' || path.startsWith('/research')
+    ? 'mobile'
+    : path.startsWith('/projects')
+      ? 'drone'
+      : 'humanoid';
 const t = useTranslations(lang);
 const site = Astro.site ?? new URL('http://localhost');
 
@@ -43,7 +54,10 @@ const jsonLd = {
   description: profile.seeking.en,
   image: photo,
   url: new URL(localizePath('/', defaultLang), site).href,
-  affiliation: { '@type': 'Organization', name: profile.affiliation.en },
+  affiliation: [
+    { '@type': 'CollegeOrUniversity', name: 'Université Côte d’Azur' },
+    { '@type': 'ResearchOrganization', name: 'Inria Côte d’Azur', department: 'ACENTAURI' },
+  ],
   alumniOf: profile.seo.alumniOf.map((name) => ({ '@type': 'CollegeOrUniversity', name })),
   knowsAbout: profile.pillars.map((p) => p.en),
   sameAs: profile.socials.filter((s) => s.enabled && s.url).map((s) => s.url),
@@ -65,8 +79,7 @@ const jsonLd = {
       )
     }
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fafaf9" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -113,9 +126,15 @@ const jsonLd = {
           if (q === '0') sessionStorage.removeItem('dev');
           const dev = sessionStorage.getItem('dev') === '1';
           document.documentElement.dataset.layout = dev ? (layout === 'hero' ? 'sidebar' : 'hero') : layout;
+          // Opening sequence: hide intro blocks before first paint (never with reduced motion).
+          if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.documentElement.classList.add('intro');
+            setTimeout(() => document.documentElement.classList.remove('intro'), 2500);
+          }
         </script>
       )
     }
+    <IntroAnimation />
   </head>
   <body class="flex min-h-screen flex-col">
     <a
@@ -127,12 +146,12 @@ const jsonLd = {
     <div
       class:list={[
         'mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6',
-        sidebar && 'md:grid md:grid-cols-[15rem_1fr] md:gap-10',
+        sidebar && 'md:grid md:grid-cols-[15rem_1fr] md:gap-16',
         switchable && 'home-grid',
       ]}
     >
       {sidebar && (switchable ? <div class="only-sidebar"><Sidebar lang={lang} /></div> : <Sidebar lang={lang} />)}
-      <main id="main" class="min-w-0">
+      <main id="main" class="relative min-w-0">
         {
           title && (
             <header class="mb-6">
@@ -142,9 +161,22 @@ const jsonLd = {
           )
         }
         <slot />
+        {robot && <RobotPath kind={robot} />}
       </main>
     </div>
     <Footer lang={lang} />
     <ProEffects />
+    <!-- Cloudflare Web Analytics -->
+    {
+      siteConfig.analytics.cloudflareToken && (
+        <script
+          is:inline
+          type="module"
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: siteConfig.analytics.cloudflareToken })}
+        />
+      )
+    }
+    <!-- End Cloudflare Web Analytics -->
   </body>
 </html>

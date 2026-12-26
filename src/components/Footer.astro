@@ -1,7 +1,7 @@
 ---
 import { profile } from '../data';
-import type { Lang } from '../i18n/ui';
-import { formatMonth, useTranslations } from '../i18n/utils';
+import { type Lang, secondaryRoutes } from '../i18n/ui';
+import { formatMonth, localizePath, useTranslations } from '../i18n/utils';
 import SocialIcons from './SocialIcons.astro';
 
 interface Props {
@@ -18,11 +18,22 @@ const updated = formatMonth(
 );
 ---
 
-<footer class="border-t border-stone-200 dark:border-slate-800">
+<footer class="mt-8 border-t border-stone-200 dark:border-slate-800">
   <div
     class="meta mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 px-4 py-5 sm:flex-row sm:px-6"
   >
     <p>© {now.getUTCFullYear()} {profile.name} · {t('footer.updated')}: {updated}</p>
+    <nav aria-label="Secondary">
+      <ul class="flex gap-4">
+        {
+          secondaryRoutes.map((r) => (
+            <li>
+              <a href={localizePath(r.path, lang)}>{t(`nav.${r.key}`)}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
     <SocialIcons lang={lang} />
   </div>
 </footer>

@@ -22,7 +22,11 @@ export interface Publication {
   selected: boolean;
   links: { kind: 'pdf' | 'code' | 'website' | 'slides' | 'doi'; url: string }[];
   bibtex: string;
+  /** Theses and reports are listed apart from peer-reviewed publications. */
+  isThesis: boolean;
 }
+
+const THESIS_TYPES = new Set(['mastersthesis', 'phdthesis', 'techreport', 'thesis']);
 
 function splitAuthors(raw: string) {
   return raw
@@ -63,6 +67,7 @@ export const publications: Publication[] = parseBibtex(bibRaw)
         : []),
     ].filter((l) => available(l.url)),
     bibtex: getCleanBibtex(e),
+    isThesis: THESIS_TYPES.has(e.type),
   }))
   .sort((a, b) => b.year - a.year);
 

@@ -2,16 +2,36 @@
   "name": "Prince Gédéon GUEDJE",
   "shortName": "Prince G. Guedje",
   "headline": {
-    "en": "M.Sc. in Computer Science (AI) · PhD applicant in multi-agent RL and robotics",
-    "fr": "Master Informatique (IA) · Candidat au doctorat en RL multi-agents et robotique"
+    "en": "PhD Student in AI & Robotics",
+    "fr": "Doctorant en intelligence artificielle et robotique"
   },
   "affiliation": {
-    "en": "Université Clermont Auvergne",
-    "fr": "Université Clermont Auvergne"
+    "en": "Université Côte d’Azur · ACENTAURI, Inria Côte d’Azur",
+    "fr": "Université Côte d’Azur · ACENTAURI, Inria Côte d’Azur"
   },
+  "affiliationLinks": [
+    {
+      "id": "university",
+      "label": { "en": "Université Côte d’Azur", "fr": "Université Côte d’Azur" },
+      "url": "https://univ-cotedazur.fr/"
+    },
+    {
+      "id": "team",
+      "label": {
+        "en": "ACENTAURI · Inria Côte d’Azur",
+        "fr": "ACENTAURI · Inria Côte d’Azur"
+      },
+      "url": "https://team.inria.fr/acentauri/"
+    },
+    {
+      "id": "doctoral-school",
+      "label": { "en": "STIC Doctoral School", "fr": "École doctorale STIC" },
+      "url": "https://univ-cotedazur.fr/recherche-innovation/doctorat-phd/ecoles-doctorales/stic"
+    }
+  ],
   "location": {
-    "en": "Marseille, France",
-    "fr": "Marseille, France"
+    "en": "Sophia Antipolis – Nice, France",
+    "fr": "Sophia Antipolis – Nice, France"
   },
   "photo": "/img/prince.jpg",
   "email": {
@@ -19,8 +39,8 @@
     "domain": "gmail.com"
   },
   "seeking": {
-    "en": "I am looking for a PhD position in multi-agent reinforcement learning and robotics, starting in 2027.",
-    "fr": "Je recherche un doctorat en apprentissage par renforcement multi-agents et en robotique, à partir de 2027."
+    "en": "PhD student in AI and robotics at Université Côte d’Azur and Inria (ACENTAURI), working on proactive robot navigation in human-populated environments.",
+    "fr": "Doctorant en IA et robotique à l’Université Côte d’Azur et à Inria (ACENTAURI), sur la navigation proactive des robots en environnement peuplé d’humains."
   },
   "cv": {
     "en": "/cv/CV_Prince_Guedje_EN.pdf",
@@ -78,75 +98,60 @@
   ],
   "bio": {
     "en": [
-      "I work on how teams of robots can learn to coordinate when each robot sees only part of the world, communication is limited and safety constraints must hold.",
-      "I recently completed the <strong>International Master in Computer Science</strong> (specialisation in AI, taught in English) at <strong>Université Clermont Auvergne</strong>, with the <strong>MIAI Excellence Scholarship</strong>. I ranked first in my Master 1 and in my Bachelor in Computer Engineering at IFRI, Benin. For my master’s thesis I built a decentralized multi-drone mapping system with multi-agent reinforcement learning, a graph attention communication layer and a two-level safety layer, from the simulation up to the training pipeline. I then spent six months as an ML R&D intern at <strong>bioMérieux</strong>.",
-      "I am looking for a <strong>PhD position starting in 2027</strong>."
+      "I am a PhD student in AI and Robotics at <strong>Université Côte d’Azur</strong>, within the <strong>ACENTAURI</strong> team at <strong>Inria Côte d’Azur</strong>, in Sophia Antipolis, France. My research focuses on proactive robot navigation in human-populated environments.",
+      "I hold a Master’s degree in Computer Science from <strong>Université Clermont Auvergne</strong>, where I received the <strong>MIAI Excellence Scholarship</strong> and ranked first in my Master 1 class. My previous work includes multi-agent reinforcement learning for cooperative drone mapping, computer vision, and applied AI for document processing at <strong>bioMérieux</strong>.",
+      "My broader interests include safe autonomous navigation, human-robot interaction, multi-agent learning and learning-based control."
     ],
     "fr": [
-      "Je m’intéresse à la façon dont des équipes de robots peuvent apprendre à se coordonner lorsque chaque robot ne voit qu’une partie du monde, que la communication est limitée et que des contraintes de sécurité doivent être respectées.",
-      "J’ai terminé le <strong>Master international en informatique</strong> (spécialité intelligence artificielle, enseigné en anglais) à l’<strong>Université Clermont Auvergne</strong>, avec la <strong>bourse d’excellence MIAI</strong>. J’ai été major de promotion en Master 1 et en Licence de génie informatique à l’IFRI, au Bénin. Pour mon mémoire, j’ai construit un système de cartographie multi-drones décentralisé avec apprentissage par renforcement multi-agents, une couche de communication par attention sur graphe et une couche de sécurité à deux niveaux, de la simulation jusqu’à la chaîne d’entraînement. J’ai ensuite passé six mois en R&D ML chez <strong>bioMérieux</strong>.",
-      "Je recherche un <strong>doctorat à partir de 2027</strong>."
+      "Je suis doctorant en intelligence artificielle et robotique à l’<strong>Université Côte d’Azur</strong>, au sein de l’équipe <strong>ACENTAURI</strong> d’<strong>Inria Côte d’Azur</strong>, à Sophia Antipolis. Mes recherches portent sur la navigation proactive des robots dans des environnements peuplés d’humains.",
+      "Je suis titulaire d’un Master en informatique de l’<strong>Université Clermont Auvergne</strong>, où j’ai obtenu la <strong>bourse d’excellence MIAI</strong> et terminé major de promotion en Master 1. Mes travaux précédents portent sur l’apprentissage par renforcement multi-agents pour la cartographie coopérative par drones, la vision par ordinateur et l’IA appliquée au traitement documentaire chez <strong>bioMérieux</strong>.",
+      "Je m’intéresse plus largement à la navigation autonome sûre, à l’interaction humain-robot, à l’apprentissage multi-agents et au contrôle fondé sur l’apprentissage."
     ]
   },
   "research": {
-    "heading": { "en": "Research direction", "fr": "Direction de recherche" },
-    "question": {
-      "en": "How can a team of heterogeneous robots learn to decide who does what and what to communicate, under partial observability and limited bandwidth, while every robot’s motion stays within its safety constraints?",
-      "fr": "Comment une équipe de robots hétérogènes peut-elle apprendre à décider qui fait quoi et quoi communiquer, sous observation partielle et bande passante limitée, tout en gardant le mouvement de chaque robot dans ses contraintes de sécurité ?"
+    "heading": {
+      "en": "Doctoral research",
+      "fr": "Recherche doctorale"
     },
-    "paragraphs": {
-      "en": [
-        "My thesis left me with two lessons. My drones were identical and shared one policy, while real missions need robots with different abilities. A drone covers a wide area quickly, while a ground robot is slower but can inspect places closely. And in narrow streets, several safety constraints became active at once and my safety filter had no admissible action left, so it could only react once a conflict was already there.",
-        "I would like to study this with two levels. Multi-agent reinforcement learning decides task allocation and communication, with the cost of each message in the objective. Underneath, each robot runs a model-based controller, such as model predictive control or a Control Barrier Function filter, which keeps explicit constraints in a layer that can be analysed formally. The lower level reports how close it is to infeasibility, so the team learns to avoid assignments that lead to conflicts.",
-        "I plan to train in a GPU-parallel simulator such as NVIDIA Isaac Lab, validate in Gazebo and ROS 2, and compare learned coordination with optimization-based allocation. Later, I would like to add constraints that cannot be written in advance, inferred from demonstrations with inverse constrained reinforcement learning."
-      ],
-      "fr": [
-        "Mon mémoire m’a laissé deux leçons. Mes drones étaient identiques et partageaient une seule politique, alors que les vraies missions demandent des robots aux capacités différentes. Un drone couvre vite une grande zone, tandis qu’un robot terrestre est plus lent mais peut inspecter de près. Et dans les rues étroites, plusieurs contraintes de sécurité devenaient actives en même temps et mon filtre de sécurité n’avait plus d’action admissible, il ne pouvait donc réagir qu’une fois le conflit déjà là.",
-        "Je voudrais étudier cela avec deux niveaux. L’apprentissage par renforcement multi-agents décide de la répartition des tâches et de la communication, avec le coût de chaque message dans l’objectif. En dessous, chaque robot suit un contrôleur fondé sur un modèle, comme la commande prédictive ou un filtre par fonctions barrières de contrôle, qui garde les contraintes explicites dans une couche analysable formellement. Le niveau bas indique à quel point il est proche de l’infaisabilité, pour que l’équipe apprenne à éviter les affectations qui mènent à des conflits.",
-        "Je compte entraîner dans un simulateur parallèle sur GPU comme NVIDIA Isaac Lab, valider dans Gazebo et ROS 2, et comparer la coordination apprise à l’allocation par optimisation. Plus tard, j’aimerais ajouter des contraintes impossibles à écrire à l’avance, inférées à partir de démonstrations par apprentissage par renforcement inverse sous contraintes."
-      ]
+    "title": {
+      "en": "Proactive Navigation in Human-Populated Environments",
+      "fr": "Navigation proactive en environnements peuplés d’humains"
     },
-    "diagram": {
-      "top": { "en": "Multi-agent RL coordination", "fr": "Coordination par RL multi-agents" },
-      "topSub": { "en": "who does what, what to share", "fr": "qui fait quoi, quoi partager" },
-      "down": { "en": "tasks", "fr": "tâches" },
-      "up": { "en": "feasibility", "fr": "faisabilité" },
-      "controller": { "en": "MPC / CBF", "fr": "MPC / CBF" },
-      "drone": { "en": "drone", "fr": "drone" },
-      "ground": { "en": "ground robot", "fr": "robot terrestre" },
-      "link": { "en": "limited communication", "fr": "communication limitée" },
-      "caption": {
-        "en": "Learning decides how the team coordinates. Model-based controllers keep each robot within its constraints and report back when a conflict is coming.",
-        "fr": "L’apprentissage décide de la coordination de l’équipe. Des contrôleurs fondés sur un modèle gardent chaque robot dans ses contraintes et signalent l’arrivée d’un conflit."
-      }
+    "summary": {
+      "en": "My doctoral research focuses on proactive robot navigation in environments populated by humans, with an interest in safe and socially aware autonomous behavior.",
+      "fr": "Mes recherches doctorales portent sur la navigation proactive des robots dans des environnements fréquentés par des humains, avec un intérêt pour la sécurité et la prise en compte des interactions humaines."
+    },
+    "context": {
+      "en": "Université Côte d’Azur · ACENTAURI team, Inria Côte d’Azur",
+      "fr": "Université Côte d’Azur · équipe ACENTAURI, Inria Côte d’Azur"
     }
   },
   "pillars": [
     {
-      "en": "Multi-agent RL",
-      "fr": "RL multi-agents"
+      "en": "Robot navigation",
+      "fr": "Navigation robotique"
     },
     {
-      "en": "Heterogeneous robot teams",
-      "fr": "Équipes de robots hétérogènes"
+      "en": "Human-aware autonomy",
+      "fr": "Autonomie centrée sur l’humain"
     },
     {
-      "en": "Safe learning and control",
-      "fr": "Apprentissage et contrôle sûrs"
+      "en": "Multi-agent learning",
+      "fr": "Apprentissage multi-agents"
     }
   ],
   "researchInterests": [
     {
-      "en": "Multi-agent reinforcement learning",
-      "fr": "Apprentissage par renforcement multi-agents",
+      "en": "Autonomous navigation",
+      "fr": "Navigation autonome",
       "children": [
         {
-          "en": "Decentralized coordination (Dec-POMDP, CTDE)",
-          "fr": "Coordination décentralisée (Dec-POMDP, CTDE)"
+          "en": "Navigation in dynamic, human-populated environments",
+          "fr": "Navigation en environnements dynamiques et peuplés d’humains"
         },
         {
-          "en": "Task allocation and learned communication",
-          "fr": "Allocation de tâches et communication apprise"
+          "en": "Socially aware robot behavior",
+          "fr": "Comportement robotique socialement conscient"
         }
       ]
     },
@@ -155,36 +160,32 @@
       "fr": "Apprentissage et contrôle sûrs",
       "children": [
         {
-          "en": "Constrained policy optimization",
-          "fr": "Optimisation de politiques sous contraintes"
+          "en": "Constrained reinforcement learning",
+          "fr": "Apprentissage par renforcement sous contraintes"
         },
         {
-          "en": "Control Barrier Functions and MPC",
-          "fr": "Fonctions barrières de contrôle et commande prédictive"
-        },
-        {
-          "en": "Inverse constrained RL",
-          "fr": "RL inverse sous contraintes"
+          "en": "Safety filters",
+          "fr": "Filtres de sécurité"
         }
       ]
     },
     {
-      "en": "Multi-robot autonomy",
-      "fr": "Autonomie multi-robots",
+      "en": "Multi-agent reinforcement learning",
+      "fr": "Apprentissage par renforcement multi-agents",
       "children": [
         {
-          "en": "Heterogeneous aerial and ground teams",
-          "fr": "Équipes aériennes et terrestres hétérogènes"
+          "en": "Decentralized coordination (Dec-POMDP)",
+          "fr": "Coordination décentralisée (Dec-POMDP)"
         },
         {
-          "en": "Exploration and collaborative mapping",
-          "fr": "Exploration et cartographie collaborative"
+          "en": "Multi-robot exploration and mapping",
+          "fr": "Exploration et cartographie multi-robots"
         }
       ]
     },
     {
-      "en": "Computer vision",
-      "fr": "Vision par ordinateur"
+      "en": "Robot perception and computer vision",
+      "fr": "Perception robotique et vision par ordinateur"
     }
   ],
   "education": [
@@ -198,11 +199,13 @@
       "details": {
         "en": [
           "Thesis: <em>Multi-Agent Reinforcement Learning for 3D Urban Environment Mapping under Energy and Communication Constraints</em>, supervised by Dr. Viet Hung Nguyen (LIMOS). <a href=\"/projects/#marl-uav-mapping\">Project page</a>",
+          "Overall average: 14.78/20",
           "MIAI Excellence Scholarship",
           "Courses: Reinforcement Learning, Multi-Agent Systems, Optimization, Stochastic Optimization, Autonomous Systems"
         ],
         "fr": [
           "Mémoire : <em>Apprentissage par renforcement multi-agents pour la cartographie 3D d’environnements urbains sous contraintes d’énergie et de communication</em>, encadré par Dr Viet Hung Nguyen (LIMOS). <a href=\"/fr/projects/#marl-uav-mapping\">Page du projet</a>",
+          "Moyenne générale : 14,78/20",
           "Bourse d’excellence MIAI",
           "Cours : apprentissage par renforcement, systèmes multi-agents, optimisation, optimisation stochastique, systèmes autonomes"
         ]
@@ -217,11 +220,11 @@
       "institution": "Université Clermont Auvergne, France",
       "details": {
         "en": [
-          "Ranked 1st in class",
+          "Ranked 1st in the Artificial Intelligence track · average: 15.17/20",
           "Courses: Deep Learning, Advanced Data Analysis, Algorithms, Databases, Software Engineering"
         ],
         "fr": [
-          "Major de promotion",
+          "Major de promotion du parcours Intelligence Artificielle · moyenne : 15,17/20",
           "Cours : deep learning, analyse de données avancée, algorithmique, bases de données, génie logiciel"
         ]
       }
@@ -236,12 +239,16 @@
       "details": {
         "en": [
           "Ranked 1st in class",
-          "Thesis: <em>NextVision: An Intelligent Video Surveillance System Based on Computer Vision and Natural Language Processing</em>",
+          "Benin State Scholarship",
+          "Nuit d’Excellence distinction, Université d’Abomey-Calavi",
+          "Thesis: <em>NextVision: An Intelligent Video Surveillance System Based on Computer Vision and Natural Language Processing</em>, defended with highest honors (mention Très Bien)",
           "Head of the university AI-IoT Club"
         ],
         "fr": [
           "Major de promotion",
-          "Mémoire : <em>NextVision : un système de vidéosurveillance intelligent fondé sur la vision par ordinateur et le traitement du langage naturel</em>",
+          "Bourse d’État béninoise",
+          "Distinction Nuit d’Excellence, Université d’Abomey-Calavi",
+          "Mémoire : <em>NextVision : un système de vidéosurveillance intelligent fondé sur la vision par ordinateur et le traitement du langage naturel</em>, soutenu avec la mention Très Bien",
           "Président du club universitaire IA-IoT"
         ]
       }
@@ -258,10 +265,12 @@
       "location": "Marcy-l'Étoile (Lyon), France",
       "details": {
         "en": [
-          "Designed a multi-agent architecture for multimodal AI pipelines that convert unstructured visual and textual documents into structured, usable data, building on state-of-the-art foundation models (VLMs, LLMs)."
+          "CORAIL – DocParser project: AI for document processing.",
+          "Orchestrated and integrated existing vision-language and language models to extract structured data from unstructured documents."
         ],
         "fr": [
-          "Conception d'une architecture multi-agents pour des pipelines d'IA multimodale convertissant des documents visuels et textuels non structurés en données structurées exploitables, à partir de modèles de fondation de l'état de l'art (VLM, LLM)."
+          "Projet CORAIL – DocParser : IA pour le traitement documentaire.",
+          "Orchestration et intégration de modèles vision-langage et de LLM existants pour extraire des données structurées de documents non structurés."
         ]
       }
     },
@@ -345,29 +354,26 @@
   "seo": {
     "keywords": [
       "Prince Gédéon Guedje",
+      "AI and robotics researcher",
+      "PhD student",
+      "robot navigation",
+      "human-aware navigation",
+      "Inria",
+      "ACENTAURI",
+      "Université Côte d’Azur",
       "multi-agent reinforcement learning",
       "safe reinforcement learning",
-      "MARL",
       "multi-robot systems",
-      "heterogeneous robot teams",
-      "UAV",
-      "control barrier functions",
-      "autonomous systems",
-      "AI researcher",
-      "PhD candidate",
-      "Université Clermont Auvergne"
+      "autonomous systems"
     ],
     "googleVerification": "",
-    "alumniOf": [
-      "Université Clermont Auvergne",
-      "IFRI, Université d'Abomey-Calavi"
-    ]
+    "alumniOf": ["Université Clermont Auvergne", "IFRI, Université d'Abomey-Calavi"]
   },
   "homeLayout": "sidebar",
   "pro": {
     "terminal": {
-      "en": "training agents… multi-agent RL · safe control · robotics|coordinating heterogeneous robot teams under constraints|seeking a PhD, 2027",
-      "fr": "entraînement des agents… RL multi-agents · contrôle sûr · robotique|coordination d’équipes de robots hétérogènes sous contraintes|recherche un doctorat, 2027"
+      "en": "robot navigation · human-aware autonomy · multi-agent learning|PhD research at Inria Côte d’Azur · ACENTAURI",
+      "fr": "navigation robotique · autonomie centrée sur l’humain · apprentissage multi-agents|thèse à Inria Côte d’Azur · ACENTAURI"
     }
   }
 }

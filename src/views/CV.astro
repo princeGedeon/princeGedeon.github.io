@@ -1,4 +1,6 @@
 ---
+import EducationList from '../components/EducationList.astro';
+import ExperienceList from '../components/ExperienceList.astro';
 import { profile, skills } from '../data';
 import type { Lang } from '../i18n/ui';
 import { asset, available, localizePath, useTranslations } from '../i18n/utils';
@@ -27,53 +29,17 @@ const row = 'grid gap-x-4 sm:grid-cols-[8.5rem_1fr]';
     )
   }
 
-  <section class="mb-8">
+  <section class="mb-12">
     <h2 class="section-title">{t('cv.education')}</h2>
-    <ul class="space-y-4">
-      {
-        profile.education.map((e) => (
-          <li class={row}>
-            <span class="meta pt-0.5">{e.period}</span>
-            <div>
-              <p class="font-semibold text-stone-900 dark:text-slate-100">{e.degree[lang]}</p>
-              <p class="text-sm">{e.institution}</p>
-              <ul class="mt-1 list-disc pl-5 text-sm">
-                {e.details[lang].map((d) => (
-                  <li set:html={d} />
-                ))}
-              </ul>
-            </div>
-          </li>
-        ))
-      }
-    </ul>
+    <EducationList lang={lang} />
   </section>
 
-  <section class="mb-8">
+  <section class="mb-12">
     <h2 class="section-title">{t('cv.experience')}</h2>
-    <ul class="space-y-4">
-      {
-        profile.experience.map((e) => (
-          <li class={row}>
-            <span class="meta pt-0.5">{e.period}</span>
-            <div>
-              <p class="font-semibold text-stone-900 dark:text-slate-100">
-                {e.role[lang]} · {e.organization}
-              </p>
-              <p class="meta">{e.location}</p>
-              <ul class="mt-1 list-disc pl-5 text-sm">
-                {e.details[lang].map((d) => (
-                  <li set:html={d} />
-                ))}
-              </ul>
-            </div>
-          </li>
-        ))
-      }
-    </ul>
+    <ExperienceList lang={lang} />
   </section>
 
-  <section class="mb-8">
+  <section class="mb-12">
     <h2 class="section-title">{t('cv.skills')}</h2>
     <dl class="space-y-2">
       {
@@ -124,6 +90,7 @@ const row = 'grid gap-x-4 sm:grid-cols-[8.5rem_1fr]';
   <p class="meta">
     {t('cv.more')}
     <a href={localizePath('/publications/', lang)}>{t('nav.publications')}</a> ·
+    <a href={localizePath('/education/', lang)}>{t('nav.education')}</a> ·
     <a href={localizePath('/awards/', lang)}>{t('nav.awards')}</a>
   </p>
 </Base>

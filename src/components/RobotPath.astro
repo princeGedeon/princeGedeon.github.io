@@ -1,0 +1,317 @@
+---
+/** One decorative companion per page. Its controller protects text and controls. */
+interface Props {
+  kind: 'mobile' | 'drone' | 'humanoid';
+}
+const { kind } = Astro.props;
+---
+
+<div class="robot-path" data-robot-path={kind} aria-hidden="true">
+  <div class="rp-side-lines" data-rp-side-lines></div>
+  <div class="rp-robot" data-rp-robot>
+    <div class="rp-inner" data-rp-inner>
+      {
+        kind === 'mobile' && (
+          <svg viewBox="0 0 64 61" width="38" height="36">
+            <defs>
+              <linearGradient id="rpm-body" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffffff" />
+                <stop offset="1" stop-color="#c9ced2" />
+              </linearGradient>
+              <linearGradient id="rpm-dark" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#4a4e52" />
+                <stop offset="1" stop-color="#1d1f21" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="32" cy="59.5" rx="18" ry="1.5" class="rp-shadow" />
+            <rect x="13" y="39" width="38" height="13" rx="5" fill="url(#rpm-dark)" />
+            {[22, 42].map((cx) => (
+              <g class="rp-wheel">
+                <circle cx={cx} cy="52" r="7.5" fill="#26282a" />
+                <circle cx={cx} cy="52" r="5" fill="#6d7276" />
+                <path d={`M${cx - 5} 52h10M${cx} 47v10`} stroke="#2f3234" stroke-width="1.6" />
+                <circle cx={cx} cy="52" r="1.6" class="rp-accent" />
+              </g>
+            ))}
+            <rect
+              x="16"
+              y="21"
+              width="32"
+              height="21"
+              rx="8"
+              fill="url(#rpm-body)"
+              stroke="#b3b9be"
+              stroke-width=".6"
+            />
+            <path d="M40 21.5a8 8 0 0 1 7.5 7.5v5a8 8 0 0 1-7.5 7.5z" fill="#000" opacity=".07" />
+            <rect x="27" y="30" width="10" height="3" rx="1.5" class="rp-accent" opacity=".85" />
+            <g class="rp-head">
+              <line x1="32" y1="8" x2="32" y2="3" stroke="#8d9397" stroke-width="1.4" />
+              <circle cx="32" cy="3" r="1.8" class="rp-accent rp-led" />
+              <rect
+                x="19"
+                y="7"
+                width="26"
+                height="16"
+                rx="8"
+                fill="url(#rpm-body)"
+                stroke="#b3b9be"
+                stroke-width=".6"
+              />
+              <rect x="22" y="11" width="20" height="8" rx="4" fill="url(#rpm-dark)" />
+              <circle cx="28.5" cy="15" r="1.9" class="rp-accent rp-eye" />
+              <circle cx="35.5" cy="15" r="1.9" class="rp-accent rp-eye" />
+            </g>
+          </svg>
+        )
+      }
+      {
+        kind === 'drone' && (
+          <svg viewBox="0 0 72 48" width="50" height="33">
+            <defs>
+              <linearGradient id="rpd-body" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffffff" />
+                <stop offset="1" stop-color="#c3c9ce" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="36" cy="47" rx="16" ry="2.2" class="rp-shadow" opacity=".5" />
+            {[
+              [12, 13],
+              [60, 13],
+              [18, 29],
+              [54, 29],
+            ].map(([x, y]) => (
+              <>
+                <line
+                  x1="36"
+                  y1="22"
+                  x2={x}
+                  y2={y}
+                  stroke="#2b2e31"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+                <ellipse cx={x} cy={y} rx="11.5" ry="3.4" class="rp-rotor" />
+                <g transform={`translate(${x} ${y}) scale(1 .3)`}>
+                  <g class="rp-prop">
+                    <rect x="-11" y="-1.3" width="22" height="2.6" rx="1.3" fill="#2b2e31" />
+                  </g>
+                </g>
+                <circle cx={x} cy={y} r="1.6" fill="#2b2e31" />
+              </>
+            ))}
+            <path
+              d="M28 30l-3 8M44 30l3 8"
+              stroke="#55595d"
+              stroke-width="1.4"
+              stroke-linecap="round"
+            />
+            <ellipse
+              cx="36"
+              cy="23"
+              rx="13"
+              ry="8"
+              fill="url(#rpd-body)"
+              stroke="#aeb4b9"
+              stroke-width=".6"
+            />
+            <ellipse cx="34" cy="20" rx="7" ry="3" fill="#fff" opacity=".8" />
+            <circle cx="36" cy="32" r="4.2" fill="#232527" />
+            <circle cx="36" cy="32" r="1.8" class="rp-accent rp-eye" />
+            <circle cx="45" cy="24" r="1.3" class="rp-accent rp-led" />
+          </svg>
+        )
+      }
+      {
+        kind === 'humanoid' && (
+          <svg viewBox="0 0 48 66" width="28" height="39">
+            <defs>
+              <linearGradient id="rph-body" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffffff" />
+                <stop offset="1" stop-color="#c7ccd0" />
+              </linearGradient>
+              <linearGradient id="rph-dark" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#4a4e52" />
+                <stop offset="1" stop-color="#1d1f21" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="24" cy="64.5" rx="12" ry="1.5" class="rp-shadow" />
+            <g class="rp-leg-l">
+              <rect
+                x="16"
+                y="41"
+                width="7"
+                height="18"
+                rx="3.5"
+                fill="url(#rph-body)"
+                stroke="#b3b9be"
+                stroke-width=".5"
+              />
+              <rect x="14" y="58" width="10" height="5" rx="2.5" fill="url(#rph-dark)" />
+            </g>
+            <g class="rp-leg-r">
+              <rect
+                x="25"
+                y="41"
+                width="7"
+                height="18"
+                rx="3.5"
+                fill="url(#rph-body)"
+                stroke="#b3b9be"
+                stroke-width=".5"
+              />
+              <rect x="24" y="58" width="10" height="5" rx="2.5" fill="url(#rph-dark)" />
+            </g>
+            <g class="rp-arm-l">
+              <rect
+                x="6"
+                y="23"
+                width="6"
+                height="17"
+                rx="3"
+                fill="url(#rph-body)"
+                stroke="#b3b9be"
+                stroke-width=".5"
+              />
+            </g>
+            <rect
+              x="12"
+              y="21"
+              width="24"
+              height="22"
+              rx="8"
+              fill="url(#rph-body)"
+              stroke="#b3b9be"
+              stroke-width=".6"
+            />
+            <path d="M29 21.4a8 8 0 0 1 6.6 7.6v6a8 8 0 0 1-6.6 7.6z" fill="#000" opacity=".07" />
+            <circle cx="24" cy="31" r="2.4" class="rp-accent" opacity=".85" />
+            <g class="rp-arm-r">
+              <rect
+                x="36"
+                y="23"
+                width="6"
+                height="17"
+                rx="3"
+                fill="url(#rph-body)"
+                stroke="#b3b9be"
+                stroke-width=".5"
+              />
+            </g>
+            <g class="rp-head">
+              <rect
+                x="13"
+                y="3"
+                width="22"
+                height="17"
+                rx="8.5"
+                fill="url(#rph-body)"
+                stroke="#b3b9be"
+                stroke-width=".6"
+              />
+              <rect x="16" y="8" width="16" height="7" rx="3.5" fill="url(#rph-dark)" />
+              <circle cx="21" cy="11.5" r="1.6" class="rp-accent rp-eye" />
+              <circle cx="27" cy="11.5" r="1.6" class="rp-accent rp-eye" />
+            </g>
+          </svg>
+        )
+      }
+    </div>
+  </div>
+</div>
+
+<style>
+  .robot-path {
+    --rp-accent: var(--color-accent);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    display: none;
+  }
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .robot-path {
+      display: block;
+    }
+  }
+  :global([data-theme='dark']) .robot-path {
+    --rp-accent: var(--color-accent-dark);
+  }
+  /* Only the travelled part of each outer vertical lane is painted. */
+  .rp-side-lines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .rp-side-lines :global(.rp-side-line) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 0;
+    border-radius: 999px;
+    transform: translateX(-50%);
+    background: var(--rp-accent);
+    opacity: 0.45;
+    pointer-events: none;
+  }
+  :global([data-theme='dark']) .rp-side-lines :global(.rp-side-line) {
+    opacity: 0.55;
+  }
+  .rp-side-lines :global(.rp-side-corners) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .rp-side-lines :global(.rp-side-corner) {
+    fill: none;
+    stroke: var(--rp-accent);
+    stroke-width: 1px;
+    stroke-linecap: round;
+    opacity: 0.45;
+  }
+  :global([data-theme='dark']) .rp-side-lines :global(.rp-side-corner) {
+    opacity: 0.55;
+  }
+  .rp-robot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: max-content;
+    line-height: 0;
+    visibility: hidden;
+    pointer-events: auto;
+    cursor: pointer;
+    will-change: transform;
+  }
+  .rp-inner {
+    filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.16));
+  }
+  :global([data-theme='dark']) .rp-inner {
+    filter: drop-shadow(0 8px 12px rgb(0 0 0 / 0.6));
+  }
+  :global([data-theme='dark']) .rp-eye,
+  :global([data-theme='dark']) .rp-led {
+    filter: drop-shadow(0 0 3px var(--color-accent-dark));
+  }
+  .rp-accent {
+    fill: var(--rp-accent);
+  }
+  .rp-shadow {
+    fill: #000;
+    opacity: 0.16;
+  }
+  .rp-rotor {
+    fill: var(--rp-accent);
+    fill-opacity: 0.1;
+    stroke: #2b2e31;
+    stroke-opacity: 0.35;
+    stroke-width: 0.6;
+  }
+</style>
+
+<script>
+  import { initRobot } from '../scripts/robot-companion';
+  document.querySelectorAll<HTMLElement>('[data-robot-path]').forEach(initRobot);
+</script>

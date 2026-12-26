@@ -3,7 +3,7 @@ import { profile } from '../data';
 import type { Lang } from '../i18n/ui';
 import { asset, available, useTranslations } from '../i18n/utils';
 import SocialIcons from './SocialIcons.astro';
-import GradIcon from '~icons/fa-solid/graduation-cap';
+import Affiliations from './Affiliations.astro';
 import PinIcon from '~icons/fa-solid/map-marker-alt';
 
 interface Props {
@@ -22,7 +22,7 @@ const cvs = (['en', 'fr'] as const).filter((l) => available(profile.cv[l]));
 ---
 
 <aside class="mb-8 md:mb-0">
-  <div class="flex items-center gap-4 md:block">
+  <div class="flex items-start gap-4 md:block">
     {
       hasPhoto ? (
         <img
@@ -30,7 +30,8 @@ const cvs = (['en', 'fr'] as const).filter((l) => available(profile.cv[l]));
           alt={profile.name}
           width="160"
           height="160"
-          class="size-24 rounded-lg border-2 border-gold/60 object-cover md:size-40"
+          data-intro
+          class="ring-copper/50 size-24 rounded-xl object-cover shadow-[0_12px_30px_-14px_rgba(0,0,0,0.45)] ring-1 ring-offset-4 ring-offset-stone-50 md:size-44 dark:ring-offset-[#141516]"
         />
       ) : (
         <div
@@ -41,27 +42,36 @@ const cvs = (['en', 'fr'] as const).filter((l) => available(profile.cv[l]));
         </div>
       )
     }
-    <div class="md:mt-4">
-      <p class="font-serif text-lg leading-tight font-semibold text-stone-900 dark:text-slate-100">{profile.name}</p>
-      <p class="mt-1 text-sm leading-snug text-balance [hyphens:none]">{profile.headline[lang]}</p>
-      <p class="meta mt-2 flex items-start gap-1.5">
-        <GradIcon class="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
-        <span>{profile.affiliation[lang]}</span>
+    <div class="md:mt-4" data-intro>
+      <p
+        class="font-serif text-[1.65rem] leading-[1.12] font-semibold tracking-tight text-stone-900 dark:text-slate-100"
+      >
+        {profile.name}
       </p>
-      <p class="meta mt-0.5 flex items-start gap-1.5">
-        <PinIcon class="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+      <p
+        class="mt-2 text-[15px] leading-[1.45] font-medium text-pretty [hyphens:none] text-stone-800 dark:text-slate-100"
+      >
+        {profile.headline[lang]}
+      </p>
+      <div class="mt-4">
+        <Affiliations lang={lang} />
+      </div>
+      <p
+        class="mt-3 flex items-start gap-1.5 font-sans text-[13px] leading-relaxed text-stone-600 dark:text-slate-400"
+      >
+        <PinIcon class="mt-1 size-3 shrink-0" aria-hidden="true" />
         <span>{profile.location[lang]}</span>
       </p>
     </div>
   </div>
 
-  <div class="mt-4">
+  <div class="mt-4" data-intro>
     <SocialIcons lang={lang} variant="list" />
   </div>
 
   {
     cvs.length > 0 && (
-      <p class="mt-3 flex flex-wrap gap-1.5">
+      <p class="mt-3 flex flex-wrap gap-1.5" data-intro>
         {cvs.map((l) => (
           <a class="badge" href={asset(profile.cv[l])} download title={t('cv.download')}>
             CV · {l.toUpperCase()}

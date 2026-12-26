@@ -11,21 +11,22 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const years = [...new Set(publications.map((p) => p.year))];
+const groups = [
+  { title: t('pub.peer'), items: publications.filter((p) => !p.isThesis) },
+  { title: t('pub.theses'), items: publications.filter((p) => p.isThesis) },
+].filter((g) => g.items.length > 0);
 ---
 
 <Base lang={lang} path="/publications/" title={t('pub.title')} description={t('pub.desc')}>
   {publications.length === 0 && <p>{t('pub.empty')}</p>}
   {
-    years.map((y) => (
-      <section class="mb-8">
-        <h2 class="section-title font-mono">{y}</h2>
-        <ol class="space-y-5">
-          {publications
-            .filter((p) => p.year === y)
-            .map((pub) => (
-              <PublicationItem pub={pub} lang={lang} />
-            ))}
+    groups.map((g) => (
+      <section class="mb-12">
+        <h2 class="section-title">{g.title}</h2>
+        <ol class="space-y-6">
+          {g.items.map((pub) => (
+            <PublicationItem pub={pub} lang={lang} />
+          ))}
         </ol>
       </section>
     ))

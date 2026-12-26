@@ -1,12 +1,16 @@
 import type { APIRoute } from 'astro';
 
 import { teaching } from '../data';
-import { type Lang, languages, routes } from '../i18n/ui';
+import { type Lang, languages, routes, secondaryRoutes } from '../i18n/ui';
 import { localizePath } from '../i18n/utils';
 
 export const GET: APIRoute = ({ site }) => {
   const origin = site ?? new URL('http://localhost');
-  const paths = [...routes.map((r) => r.path), ...teaching.map((c) => `/teaching/${c.id}/`)];
+  const paths = [
+    ...routes.map((r) => r.path),
+    ...secondaryRoutes.map((r) => r.path),
+    ...teaching.map((c) => `/teaching/${c.id}/`),
+  ];
   const langs = Object.keys(languages) as Lang[];
 
   const urls = paths.flatMap((p) =>

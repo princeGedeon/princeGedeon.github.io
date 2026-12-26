@@ -1,0 +1,33 @@
+---
+import { profile } from '../data';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+{
+  profile.affiliationLinks.length ? (
+    <ul class="space-y-1.5 font-sans text-[14.5px] leading-relaxed" data-affiliations>
+      {profile.affiliationLinks.map((item) => (
+        <li>
+          <a
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class:list={[
+              'hover:text-accent hover:decoration-accent dark:hover:text-accent-dark dark:hover:decoration-accent-dark text-stone-700 decoration-stone-300 underline-offset-4 dark:text-slate-200 dark:decoration-slate-600',
+              item.id !== 'doctoral-school' && 'font-medium',
+            ]}
+          >
+            {item.label[lang]}
+          </a>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p class="font-sans text-sm leading-relaxed">{profile.affiliation[lang]}</p>
+  )
+}

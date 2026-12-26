@@ -12,38 +12,14 @@
       "fr": "Mémoire de Master · Université Clermont Auvergne · encadré par Dr Viet Hung Nguyen"
     },
     "summary": {
-      "en": "Many places still have no complete postal address system, and mapping them with aerial campaigns is expensive. I asked whether a team of drones could do this mapping on its own, and modelled the mission for three drones as a constrained Dec-POMDP under energy, storage, altitude, collision and no-fly-zone constraints.",
-      "fr": "Beaucoup de régions n’ont pas encore de système d’adresses postales complet, et les cartographier par campagnes aériennes coûte cher. Je me suis demandé si une équipe de drones pouvait faire cette cartographie seule, et j’ai modélisé la mission de trois drones comme un Dec-POMDP sous contraintes d’énergie, de stockage, d’altitude, de collision et de zones interdites."
+      "en": "A team of drones maps an unknown city in simulation. I modelled the mission as a constrained Dec-POMDP, with energy, communication and no-fly-zone constraints.",
+      "fr": "Une équipe de drones cartographie une ville inconnue en simulation. J’ai modélisé la mission comme un Dec-POMDP sous contraintes d’énergie, de communication et de zones interdites."
     },
     "highlights": {
-      "en": [
-        "Wrote the multi-agent environment and its PettingZoo wrapper, connected to Gazebo through ROS 2.",
-        "Developed the custom MAPPO models in Ray RLlib, where each drone aggregates its neighbours’ states with a graph attention layer.",
-        "Built a two-level safety layer: Lagrangian penalties for battery and storage, and a Control Barrier Function filter for collisions, altitude and no-fly zones.",
-        "Integrated multi-robot graph SLAM so the drones merge their local maps into one. The pipeline runs end to end at about 0.8× real time with a 20 Hz control loop.",
-        "Training did not converge within the project. The work exposed a concrete problem I want to study next: in narrow streets, several safety constraints become active at once and the filter has no admissible action left."
-      ],
-      "fr": [
-        "Écriture de l’environnement multi-agents et de son wrapper PettingZoo, relié à Gazebo par ROS 2.",
-        "Développement des modèles MAPPO dans Ray RLlib, où chaque drone agrège l’état de ses voisins par une couche d’attention sur graphe.",
-        "Couche de sécurité à deux niveaux : pénalités lagrangiennes pour la batterie et le stockage, filtre par fonctions barrières de contrôle pour les collisions, l’altitude et les zones interdites.",
-        "Intégration d’un SLAM multi-robots pour fusionner les cartes locales. La chaîne tourne de bout en bout à environ 0,8× le temps réel avec une boucle de contrôle à 20 Hz.",
-        "L’entraînement n’a pas convergé pendant le projet. Le travail a fait apparaître un problème concret que je veux étudier : dans les rues étroites, plusieurs contraintes de sécurité deviennent actives en même temps et le filtre n’a plus d’action admissible."
-      ]
+      "en": [],
+      "fr": []
     },
-    "tags": [
-      "MARL",
-      "MAPPO",
-      "Dec-POMDP",
-      "Graph attention",
-      "Safe RL",
-      "CBF",
-      "ROS 2",
-      "Gazebo",
-      "PettingZoo",
-      "Ray RLlib",
-      "PyTorch"
-    ],
+    "tags": ["MARL", "MAPPO", "Dec-POMDP", "Safe RL", "CBF", "ROS 2", "Gazebo", "PyTorch"],
     "repo": "",
     "pdf": "/papers/thesis-summary-guedje-2026.pdf",
     "figure": "/projects/marl-uav-city.png",
@@ -54,35 +30,22 @@
     "featured": true,
     "period": "Mar 2026 – Aug 2026",
     "title": {
-      "en": "Multimodal VLM Document-Parsing Pipeline",
-      "fr": "Pipeline multimodal d'analyse de documents par VLM"
+      "en": "Document parsing with vision-language models",
+      "fr": "Analyse de documents par modèles vision-langage"
     },
     "context": {
-      "en": "Industrial R&D · bioMérieux",
-      "fr": "R&D industrielle · bioMérieux"
+      "en": "ML R&D internship · bioMérieux · CORAIL – DocParser",
+      "fr": "Stage R&D ML · bioMérieux · CORAIL – DocParser"
     },
     "summary": {
-      "en": "Agentic orchestration of vision-language and language models to turn dense, unstructured PDFs (text, tables, figures) into structured, validated data.",
-      "fr": "Orchestration agentique de modèles vision-langage et de LLM pour transformer des PDF denses et non structurés (texte, tableaux, figures) en données structurées et validées."
+      "en": "Orchestration of existing vision-language and language models to turn unstructured documents into structured data.",
+      "fr": "Orchestration de modèles vision-langage et de LLM existants pour transformer des documents non structurés en données structurées."
     },
     "highlights": {
-      "en": [
-        "Multi-agent architecture separating layout analysis, extraction and validation.",
-        "Structured outputs from state-of-the-art foundation models.",
-        "Industrial project: code and data are proprietary."
-      ],
-      "fr": [
-        "Architecture multi-agents séparant analyse de mise en page, extraction et validation.",
-        "Sorties structurées à partir de modèles de fondation de l'état de l'art.",
-        "Projet industriel : code et données confidentiels."
-      ]
+      "en": ["Industrial project: code and data are confidential."],
+      "fr": ["Projet industriel : code et données confidentiels."]
     },
-    "tags": [
-      "VLM",
-      "LLM Agents",
-      "Structured Extraction",
-      "Python"
-    ],
+    "tags": ["VLM", "LLM", "Python"],
     "repo": "",
     "figure": "",
     "video": ""
@@ -100,27 +63,14 @@
       "fr": "Mémoire de Licence · IFRI · publié à ICICT 2024"
     },
     "summary": {
-      "en": "Real-time multi-object detection and tracking combined with natural-language processing for semantic querying of video streams.",
-      "fr": "Détection et suivi multi-objets en temps réel combinés au traitement du langage naturel pour l'interrogation sémantique de flux vidéo."
+      "en": "Object detection and tracking in video, combined with a natural-language layer to query the streams.",
+      "fr": "Détection et suivi d’objets dans la vidéo, avec une couche en langage naturel pour interroger les flux."
     },
     "highlights": {
-      "en": [
-        "Fine-tuned YOLO detector with ByteTrack multi-object tracking.",
-        "NLP / LLM layer for semantic video analysis."
-      ],
-      "fr": [
-        "Détecteur YOLO affiné et suivi multi-objets ByteTrack.",
-        "Couche NLP / LLM pour l'analyse sémantique des vidéos."
-      ]
+      "en": [],
+      "fr": []
     },
-    "tags": [
-      "YOLO",
-      "ByteTrack",
-      "OpenCV",
-      "NLP",
-      "PyTorch",
-      "Python"
-    ],
+    "tags": ["YOLO", "ByteTrack", "NLP", "Python"],
     "repo": "",
     "paper": "houndji2024nextvision",
     "figure": "",
@@ -146,13 +96,70 @@
       "en": [],
       "fr": []
     },
-    "tags": [
-      "Hugging Face",
-      "Speech",
-      "LLM Agents",
-      "Python"
-    ],
+    "tags": ["Hugging Face", "Speech", "LLM Agents", "Python"],
     "repo": "https://github.com/princeGedeon/apibotmultimodal",
+    "figure": "",
+    "video": ""
+  },
+  {
+    "id": "prinxora",
+    "featured": false,
+    "period": "2025 – 2026",
+    "title": {
+      "en": "Prinxora: Personal workspace for projects, tasks and notes",
+      "fr": "Prinxora : espace personnel pour projets, tâches et notes"
+    },
+    "context": {
+      "en": "Personal project · Flutter, desktop and mobile",
+      "fr": "Projet personnel · Flutter, ordinateur et mobile"
+    },
+    "summary": {
+      "en": "I built a private workspace for goals, projects, tasks, notes and planning. It has list, Kanban and timeline views, and keeps the data on the device in SQLite without an account.",
+      "fr": "J’ai développé un espace de travail privé pour les objectifs, projets, tâches, notes et le planning. Il propose des vues liste, Kanban et chronologie, et conserve les données sur l’appareil dans SQLite, sans compte à créer."
+    },
+    "highlights": {
+      "en": [
+        "Routines, Pomodoro, sounds and system notifications are configurable, with several profiles and five themes in light or dark.",
+        "The AI assistant is optional. Each person chooses a provider, a model and their own API key, then reviews suggested tasks before saving them."
+      ],
+      "fr": [
+        "Les routines, le Pomodoro, les sons et les notifications système sont configurables. L’application gère plusieurs profils et cinq thèmes en clair ou en sombre.",
+        "L’assistant IA est optionnel. Chacun choisit son fournisseur, son modèle et sa propre clé API, puis relit les tâches proposées avant de les enregistrer."
+      ]
+    },
+    "tags": ["Flutter", "Dart", "SQLite", "AI assistant", "Local-first", "Planning"],
+    "repo": "https://github.com/princeGedeon/prinxora",
+    "download": "https://github.com/princeGedeon/prinxora/releases",
+    "figure": "",
+    "video": ""
+  },
+  {
+    "id": "prinvesta",
+    "featured": false,
+    "period": "2026",
+    "title": {
+      "en": "Prinvesta: Private personal finance",
+      "fr": "Prinvesta : finances personnelles privées"
+    },
+    "context": {
+      "en": "Personal project · Flutter, Windows and Android",
+      "fr": "Projet personnel · Flutter, Windows et Android"
+    },
+    "summary": {
+      "en": "I built a private personal-finance app for budgets, commitments, tithe and donations. It handles several bank and mobile-money accounts in CFA franc, euro or dollar.",
+      "fr": "J’ai développé une application privée de finances personnelles pour les budgets, les engagements, la dîme et les dons. Elle gère plusieurs comptes bancaires et Mobile Money en FCFA, euro ou dollar."
+    },
+    "highlights": {
+      "en": [
+        "Each account keeps its own currency and can be linked to a bank, a mobile-money service or a cash envelope."
+      ],
+      "fr": [
+        "Chaque compte garde sa propre devise et peut être rattaché à une banque, un service Mobile Money ou une caisse d’espèces."
+      ]
+    },
+    "tags": ["Flutter", "Dart", "Finance", "Multi-currency", "Mobile Money"],
+    "repo": "https://github.com/princeGedeon/prinvesta",
+    "download": "https://github.com/princeGedeon/prinvesta/releases",
     "figure": "",
     "video": ""
   }
