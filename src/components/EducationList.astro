@@ -4,9 +4,11 @@ import type { Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
+  /** Compact CV index; complete details remain on Education. */
+  compact?: boolean;
 }
 
-const { lang } = Astro.props;
+const { lang, compact = false } = Astro.props;
 ---
 
 <ul class="space-y-5">
@@ -17,11 +19,13 @@ const { lang } = Astro.props;
         <div>
           <p class="font-semibold text-stone-900 dark:text-slate-100">{e.degree[lang]}</p>
           <p class="text-sm">{e.institution}</p>
-          <ul class="mt-1 list-disc pl-5 text-sm">
-            {e.details[lang].map((d) => (
-              <li set:html={d} />
-            ))}
-          </ul>
+          {!compact && (
+            <ul class="mt-1 list-disc pl-5 text-sm">
+              {e.details[lang].map((d) => (
+                <li set:html={d} />
+              ))}
+            </ul>
+          )}
         </div>
       </li>
     ))

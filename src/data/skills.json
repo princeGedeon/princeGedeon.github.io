@@ -1,7 +1,15 @@
 [
   {
     "category": { "en": "Reinforcement Learning", "fr": "Apprentissage par renforcement" },
-    "items": ["MAPPO", "Lagrangian Safe RL", "Control Barrier Functions", "Dec-POMDP", "Stable-Baselines3", "Gymnasium"]
+    "items": [
+      "MAPPO",
+      "Stable-Baselines3",
+      "CleanRL",
+      "Gymnasium",
+      "Lagrangian Safe RL",
+      "Control Barrier Functions",
+      "Dec-POMDP"
+    ]
   },
   {
     "category": { "en": "Robotics & Simulation", "fr": "Robotique & simulation" },
@@ -9,11 +17,29 @@
   },
   {
     "category": { "en": "Deep Learning & Vision", "fr": "Deep learning & vision" },
-    "items": ["PyTorch", "TensorFlow", "scikit-learn", "Transformers", "Vision Transformers", "YOLO", "ByteTrack", "OpenCV"]
+    "items": [
+      "PyTorch",
+      "YOLO",
+      "OpenCV",
+      "Stable Diffusion",
+      "TensorFlow",
+      "scikit-learn",
+      "Transformers",
+      "Vision Transformers",
+      "ByteTrack"
+    ]
   },
   {
-    "category": { "en": "LLMs & Agents", "fr": "LLM & agents" },
-    "items": ["LangChain", "CrewAI", "LoRA fine-tuning", "Embeddings", "Pinecone", "ChromaDB"]
+    "category": { "en": "AI agents & automation", "fr": "Agents IA et automatisation" },
+    "items": [
+      "n8n",
+      "LangChain",
+      "CrewAI",
+      "LoRA fine-tuning",
+      "Embeddings",
+      "Pinecone",
+      "ChromaDB"
+    ]
   },
   {
     "category": { "en": "Generative Audio", "fr": "Audio génératif" },

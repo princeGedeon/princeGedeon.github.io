@@ -31,6 +31,8 @@ const Interest = L.extend({ children: z.array(L).optional() });
 const profileSchema = z.object({
   name: z.string(),
   shortName: z.string(),
+  /** Plain-language home introduction. */
+  overview: L.optional(),
   headline: L,
   affiliation: L,
   /** Institution, research team and doctoral-school links displayed with the identity. */

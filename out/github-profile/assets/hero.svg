@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="title desc">
+  <title id="title">Prince Gédéon GUEDJE. AI and robotics.</title>
+  <desc id="desc">An original editorial illustration of a robot and a curved navigation route, in lime, violet and orange on charcoal.</desc>
+  <defs>
+    <linearGradient id="route" x1="700" y1="400" x2="1110" y2="65" gradientUnits="userSpaceOnUse"><stop stop-color="#ccf46b"/><stop offset=".55" stop-color="#b39bff"/><stop offset="1" stop-color="#ffa66a"/></linearGradient>
+    <linearGradient id="panel" x2="1" y2="1"><stop stop-color="#343744"/><stop offset="1" stop-color="#21252b"/></linearGradient>
+  </defs>
+  <style>
+    .robot-body { animation: hover 5s ease-in-out infinite; }
+    .eyes { animation: blink 7s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes hover { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    @keyframes blink { 0%,43%,47%,100% { transform: scaleY(1); } 45% { transform: scaleY(.15); } }
+    @media (prefers-reduced-motion: reduce) { .robot-body,.eyes { animation: none; } }
+  </style>
+  <rect width="1200" height="440" rx="24" fill="#191c21"/>
+  <path d="M698 0V440" stroke="#383c43"/>
+  <g font-family="Inter,Arial,sans-serif" fill="#f5f6ef">
+    <text x="48" y="83" font-size="25" fill="#ccf46b">AI &amp; ROBOTICS</text>
+    <text x="44" y="165" font-size="66" font-weight="700" letter-spacing="-2">Prince Gédéon</text>
+    <text x="44" y="241" font-size="78" font-weight="700" letter-spacing="-3">GUEDJE</text>
+    <text x="48" y="307" font-size="26">Learning to navigate around people.</text>
+    <text x="48" y="385" font-size="20" fill="#b6bdc5">PhD Student · ACENTAURI · Inria Côte d’Azur</text>
+  </g>
+  <path d="M725 394H815Q858 394 858 352V311Q858 270 899 270H1061Q1124 270 1124 207V110Q1124 62 1076 62H1007" fill="none" stroke="url(#route)" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="1005" cy="62" r="9" fill="#ffa66a"/>
+  <g transform="translate(885 116)"><g class="robot-body">
+    <ellipse cx="61" cy="139" rx="85" ry="16" fill="#111418"/>
+    <rect x="-17" y="49" width="31" height="67" rx="15" fill="#b39bff"/>
+    <rect x="109" y="49" width="31" height="67" rx="15" fill="#b39bff"/>
+    <rect x="0" y="-8" width="124" height="132" rx="35" fill="url(#panel)" stroke="#a4adb8" stroke-width="2"/>
+    <rect x="13" y="11" width="98" height="63" rx="23" fill="#101418"/>
+    <g class="eyes" fill="#ccf46b"><circle cx="42" cy="42" r="9"/><circle cx="83" cy="42" r="9"/></g>
+    <path d="M52 60Q62 67 73 60" fill="none" stroke="#73d7dc" stroke-width="3" stroke-linecap="round"/>
+    <path d="M62 -8V-26" stroke="#a4adb8" stroke-width="3"/><circle cx="62" cy="-32" r="7" fill="#ffa66a"/>
+    <rect x="43" y="90" width="38" height="5" rx="2.5" fill="#ffa66a"/>
+  </g></g>
+  <g fill="none" stroke="#73d7dc" stroke-width="2"><circle cx="777" cy="113" r="22"/><path d="M777 80V146M744 113H810"/></g>
+  <g fill="#b39bff"><circle cx="1023" cy="350" r="13"/><circle cx="1059" cy="367" r="7"/><circle cx="1091" cy="338" r="5"/></g>
+</svg>

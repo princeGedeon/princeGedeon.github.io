@@ -1,6 +1,10 @@
 {
   "name": "Prince Gédéon GUEDJE",
   "shortName": "Prince G. Guedje",
+  "overview": {
+    "en": "I study how robots can anticipate people’s movements and navigate safely around them. My work combines reinforcement learning, robot perception and autonomous systems.",
+    "fr": "J’étudie comment les robots peuvent anticiper les déplacements des personnes et naviguer en sécurité autour d’elles. Mes travaux associent apprentissage par renforcement, perception robotique et systèmes autonomes."
+  },
   "headline": {
     "en": "PhD Student in AI & Robotics",
     "fr": "Doctorant en intelligence artificielle et robotique"

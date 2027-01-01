@@ -4,9 +4,11 @@ import type { Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
+  /** Compact CV index; complete details remain on Experience. */
+  compact?: boolean;
 }
 
-const { lang } = Astro.props;
+const { lang, compact = false } = Astro.props;
 ---
 
 <ul class="space-y-5">
@@ -20,7 +22,7 @@ const { lang } = Astro.props;
           </p>
           <p class="meta">{e.location}</p>
           <ul class="mt-1 list-disc pl-5 text-sm">
-            {e.details[lang].map((d) => (
+            {(compact ? e.details[lang].slice(0, 1) : e.details[lang]).map((d) => (
               <li set:html={d} />
             ))}
           </ul>

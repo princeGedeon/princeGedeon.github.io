@@ -1,6 +1,7 @@
 ---
 import EducationList from '../components/EducationList.astro';
 import ExperienceList from '../components/ExperienceList.astro';
+import { siteConfig } from '../config/site';
 import { profile, skills } from '../data';
 import type { Lang } from '../i18n/ui';
 import { asset, available, localizePath, useTranslations } from '../i18n/utils';
@@ -29,14 +30,42 @@ const row = 'grid gap-x-4 sm:grid-cols-[8.5rem_1fr]';
     )
   }
 
+  {
+    siteConfig.editorialLayout && profile.research && (
+      <section class="mb-12">
+        <h2 class="section-title">{profile.research.heading[lang]}</h2>
+        <p class="font-semibold">{profile.headline[lang]}</p>
+        <p class="mt-1">{profile.research.context[lang]}</p>
+        <p class="mt-3">{profile.research.title[lang]}</p>
+        <p class="mt-3">
+          <a href={localizePath('/research/', lang)}>{t('home.moreResearch')}</a>
+        </p>
+      </section>
+    )
+  }
+
   <section class="mb-12">
     <h2 class="section-title">{t('cv.education')}</h2>
-    <EducationList lang={lang} />
+    <EducationList lang={lang} compact={siteConfig.editorialLayout} />
+    {
+      siteConfig.editorialLayout && (
+        <p class="mt-4">
+          <a href={localizePath('/education/', lang)}>{t('cv.educationDetails')}</a>
+        </p>
+      )
+    }
   </section>
 
   <section class="mb-12">
     <h2 class="section-title">{t('cv.experience')}</h2>
-    <ExperienceList lang={lang} />
+    <ExperienceList lang={lang} compact={siteConfig.editorialLayout} />
+    {
+      siteConfig.editorialLayout && (
+        <p class="mt-4">
+          <a href={localizePath('/experience/', lang)}>{t('cv.experienceDetails')}</a>
+        </p>
+      )
+    }
   </section>
 
   <section class="mb-12">

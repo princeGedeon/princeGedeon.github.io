@@ -23,8 +23,12 @@ const linkCls =
   'nav-link text-stone-700 no-underline hover:text-accent dark:text-slate-300 dark:hover:text-accent-dark';
 ---
 
-<header class="sticky top-0 z-30 border-b border-stone-200 dark:border-slate-800 bg-stone-50/85 backdrop-blur-md dark:bg-[#141516]/85">
-  <nav class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+<header
+  class="sticky top-0 z-30 border-b border-stone-200 bg-stone-50/85 backdrop-blur-md dark:border-slate-800 dark:bg-[#141516]/85"
+>
+  <nav
+    class="site-shell mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-6"
+  >
     <a
       href={localizePath('/', lang)}
       class="font-serif text-lg font-semibold whitespace-nowrap text-stone-900 no-underline dark:text-slate-100"
@@ -41,7 +45,8 @@ const linkCls =
                 aria-current={l.active ? 'page' : undefined}
                 class:list={[
                   linkCls,
-                  l.active && 'font-medium text-stone-900 underline decoration-copper decoration-2 underline-offset-[7px] dark:text-slate-100',
+                  l.active &&
+                    'decoration-copper font-medium text-stone-900 underline decoration-2 underline-offset-[7px] dark:text-slate-100',
                 ]}
               >
                 {l.label}

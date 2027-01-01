@@ -1,5 +1,22 @@
 # Customization Guide
 
+## Editorial layout and GitHub profile
+
+`src/config/site.ts` → `editorialLayout` enables the wider 1320px shell, a doctoral
+opening, direct work/CV links and compact expertise, industry and app indexes on
+Home. Existing biography, robots, title rules, theme and intro animations remain.
+Paragraphs keep a comfortable text measure. `profile.overview` supplies the
+plain-language introduction. Skills come from `src/data/skills.json`.
+
+The CV leads with doctoral research and uses compact education/experience indexes.
+Full descriptions remain on their respective pages and the existing PDF downloads
+are preserved. Secondary violet/orange tokens distinguish the doctoral-school
+link and selected expertise labels, while robot trails keep their green accent.
+
+`out/github-profile/` contains independent bilingual GitHub profile READMEs and
+original self-contained SVG artwork. Copy them as described in `INSTALL.md`.
+Do not replace the portfolio's technical README with the profile README.
+
 ## Cloudflare Web Analytics
 
 `src/config/site.ts` → `analytics.cloudflareToken` enables the Cloudflare beacon

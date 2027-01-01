@@ -3,10 +3,11 @@ import '../styles/global.css';
 import '../styles/pro.css';
 
 import Footer from '../components/Footer.astro';
+import HomeLayoutScript from '../components/HomeLayoutScript.astro';
 import IntroAnimation from '../components/IntroAnimation.astro';
 import Navbar from '../components/Navbar.astro';
-import RobotPath from '../components/RobotPath.astro';
 import ProEffects from '../components/ProEffects.astro';
+import RobotPath from '../components/RobotPath.astro';
 import Sidebar from '../components/Sidebar.astro';
 import { siteConfig } from '../config/site';
 import { profile } from '../data';
@@ -37,7 +38,9 @@ const robot = !sidebar
 const t = useTranslations(lang);
 const site = Astro.site ?? new URL('http://localhost');
 
-const fullTitle = title ? `${title} | ${profile.name}` : `${profile.name} — ${profile.headline[lang]}`;
+const fullTitle = title
+  ? `${title} | ${profile.name}`
+  : `${profile.name} — ${profile.headline[lang]}`;
 const desc = description ?? profile.seeking[lang];
 const canonical = new URL(localizePath(path, lang), site).href;
 const alternates = (Object.keys(languages) as Lang[]).map((l) => ({
@@ -72,7 +75,11 @@ const jsonLd = {
     <title>{fullTitle}</title>
     <meta name="description" content={desc} />
     <meta name="author" content={profile.name} />
-    {profile.seo.keywords.length > 0 && <meta name="keywords" content={profile.seo.keywords.join(', ')} />}
+    {
+      profile.seo.keywords.length > 0 && (
+        <meta name="keywords" content={profile.seo.keywords.join(', ')} />
+      )
+    }
     {
       profile.seo.googleVerification && (
         <meta name="google-site-verification" content={profile.seo.googleVerification} />
@@ -118,25 +125,10 @@ const jsonLd = {
         if (pro) document.documentElement.dataset.pro = pro;
       })();
     </script>
-    {
-      switchable && (
-        <script is:inline define:vars={{ layout: profile.homeLayout }}>
-          const q = new URLSearchParams(location.search).get('dev');
-          if (q === '1') sessionStorage.setItem('dev', '1');
-          if (q === '0') sessionStorage.removeItem('dev');
-          const dev = sessionStorage.getItem('dev') === '1';
-          document.documentElement.dataset.layout = dev ? (layout === 'hero' ? 'sidebar' : 'hero') : layout;
-          // Opening sequence: hide intro blocks before first paint (never with reduced motion).
-          if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            document.documentElement.classList.add('intro');
-            setTimeout(() => document.documentElement.classList.remove('intro'), 2500);
-          }
-        </script>
-      )
-    }
+    {switchable && <HomeLayoutScript />}
     <IntroAnimation />
   </head>
-  <body class="flex min-h-screen flex-col">
+  <body class:list={['flex min-h-screen flex-col', siteConfig.editorialLayout && 'editorial-site']}>
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:bg-white focus:px-2 dark:focus:bg-slate-900"
@@ -145,12 +137,21 @@ const jsonLd = {
     <Navbar lang={lang} path={path} />
     <div
       class:list={[
-        'mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6',
+        'site-shell mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6',
         sidebar && 'md:grid md:grid-cols-[15rem_1fr] md:gap-16',
         switchable && 'home-grid',
       ]}
     >
-      {sidebar && (switchable ? <div class="only-sidebar"><Sidebar lang={lang} /></div> : <Sidebar lang={lang} />)}
+      {
+        sidebar &&
+          (switchable ? (
+            <div class="only-sidebar">
+              <Sidebar lang={lang} />
+            </div>
+          ) : (
+            <Sidebar lang={lang} />
+          ))
+      }
       <main id="main" class="relative min-w-0">
         {
           title && (

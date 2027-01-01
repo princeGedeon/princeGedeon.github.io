@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="220" viewBox="0 0 1200 220" role="img" aria-labelledby="title desc">
+  <title id="title">Robot navigation, a conceptual illustration</title>
+  <desc id="desc">A robot follows a curved route around three people. This illustration is not an experimental result.</desc>
+  <rect width="1200" height="220" rx="20" fill="#191c21"/>
+  <g fill="none" stroke="#353a43" stroke-width="1"><path d="M0 73H1200M0 147H1200M200 0V220M400 0V220M600 0V220M800 0V220M1000 0V220"/></g>
+  <path d="M72 150H274C346 150 333 57 425 57H643C743 57 706 164 810 164H1118" fill="none" stroke="#ccf46b" stroke-width="5" stroke-linecap="round"/>
+  <g fill="#b39bff"><circle cx="331" cy="105" r="15"/><rect x="314" y="128" width="34" height="47" rx="17"/><circle cx="696" cy="120" r="15"/><rect x="679" y="143" width="34" height="47" rx="17"/><circle cx="919" cy="50" r="15"/><rect x="902" y="73" width="34" height="47" rx="17"/></g>
+  <g transform="translate(474 57)"><rect x="-31" y="-26" width="62" height="52" rx="15" fill="#2c333b" stroke="#ccf46b" stroke-width="2"/><circle cx="-11" cy="-3" r="5" fill="#ccf46b"/><circle cx="11" cy="-3" r="5" fill="#ccf46b"/><path d="M-9 12H9" stroke="#73d7dc" stroke-width="3"/></g>
+  <circle cx="1118" cy="164" r="8" fill="#ffa66a"/>
+</svg>

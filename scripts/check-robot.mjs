@@ -246,6 +246,11 @@ try {
     console.log(`wheel ${path}: ${visible}/30 visible`);
     assert.ok(visible >= 24, `Robot lost during wheel scrolling on ${path}: ${visible}/30`);
     assert.ok(sawSideLine, `No continuous side line on ${path}`);
+    // Wider text columns make some pages short enough that the reverse wheel
+    // samples already return to the top. Test persistence away from that erase point.
+    await page.evaluate(() =>
+      scrollTo(0, (document.documentElement.scrollHeight - innerHeight) / 2),
+    );
     await page.mouse.move(0, 0);
     await page.waitForTimeout(700);
     const length = () =>

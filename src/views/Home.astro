@@ -1,9 +1,11 @@
 ---
-import PublicationItem from '../components/PublicationItem.astro';
-import Affiliations from '../components/Affiliations.astro';
-import SocialIcons from '../components/SocialIcons.astro';
 import PinIcon from '~icons/fa-solid/map-marker-alt';
-import { news, profile, projects } from '../data';
+
+import Affiliations from '../components/Affiliations.astro';
+import PublicationItem from '../components/PublicationItem.astro';
+import SocialIcons from '../components/SocialIcons.astro';
+import { siteConfig } from '../config/site';
+import { news, profile, projects, skills } from '../data';
 import type { Lang } from '../i18n/ui';
 import { asset, available, formatMonth, localizePath, useTranslations } from '../i18n/utils';
 import Base from '../layouts/Base.astro';
@@ -22,7 +24,7 @@ const thesis = projects.find((p) => p.featured);
 ---
 
 <Base lang={lang} path="/" switchable>
-  <h1 class="only-sidebar sr-only">{profile.name}</h1>
+  {!siteConfig.editorialLayout && <h1 class="only-sidebar sr-only">{profile.name}</h1>}
   <section
     class="only-hero mb-6 flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-8"
   >
@@ -64,6 +66,30 @@ const thesis = projects.find((p) => p.featured);
   </section>
 
   {
+    siteConfig.editorialLayout && (
+      <section class="research-opening" data-intro>
+        <p class="opening-affiliation">{profile.affiliation[lang]}</p>
+        <h1 class="only-sidebar opening-title">{profile.headline[lang]}</h1>
+        <h2 class="only-hero opening-title">{profile.headline[lang]}</h2>
+        <p class="opening-description">{profile.overview?.[lang] ?? profile.seeking[lang]}</p>
+        <nav class="opening-actions" aria-label={t('home.explore')}>
+          <a class="opening-primary" href={localizePath('/research/', lang)}>
+            {t('nav.research')}
+          </a>
+          <a href={localizePath('/projects/', lang)}>{t('nav.projects')}</a>
+          <a href={localizePath('/experience/', lang)}>{t('nav.experience')}</a>
+          <a href={localizePath('/cv/', lang)}>{t('nav.cv')}</a>
+        </nav>
+        <ul class="opening-expertise" aria-label={t('home.interests')}>
+          {profile.pillars.map((p) => (
+            <li>{p[lang]}</li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
     profile.pro.terminal[lang] && (
       <p
         class="pro-only pro-terminal"
@@ -76,7 +102,10 @@ const thesis = projects.find((p) => p.featured);
   }
   <section class="prose-tight mt-6" data-intro>
     {profile.bio[lang].map((para) => <p set:html={para} />)}
-    <ul class="mt-4 flex flex-wrap gap-1.5" aria-label={t('home.interests')}>
+    <ul
+      class:list={['mt-4 flex flex-wrap gap-1.5', siteConfig.editorialLayout && 'hidden']}
+      aria-label={t('home.interests')}
+    >
       {profile.pillars.map((p) => <li class="tag">{p[lang]}</li>)}
     </ul>
   </section>
@@ -87,8 +116,8 @@ const thesis = projects.find((p) => p.featured);
         <h2 id="research-heading" class="section-title">
           {research.heading[lang]}
         </h2>
-        <p class="research-title" lang="en">
-          {research.title.en}
+        <p class="research-title" lang={lang}>
+          {research.title[lang]}
         </p>
         <p class="meta mt-2">{research.context[lang]}</p>
         <p class="mt-3">{research.summary[lang]}</p>
@@ -129,6 +158,57 @@ const thesis = projects.find((p) => p.featured);
             {t('home.viewProject')}
           </span>
         </a>
+      </section>
+    )
+  }
+
+  {
+    siteConfig.editorialLayout && (
+      <section class="mt-14">
+        <h2 class="section-title">{t('home.expertise')}</h2>
+        <dl class="expertise-list">
+          {skills
+            .filter((_, index) => [0, 1, 2, 3, 5, 6].includes(index))
+            .map((group) => (
+              <div>
+                <dt>{group.category[lang]}</dt>
+                <dd>{group.items.slice(0, 4).join(' · ')}</dd>
+              </div>
+            ))}
+        </dl>
+      </section>
+    )
+  }
+
+  {
+    siteConfig.editorialLayout && (
+      <section class="mt-14">
+        <h2 class="section-title">{t('home.industry')}</h2>
+        <ul class="work-index">
+          {profile.experience.slice(0, 2).map((job) => (
+            <li>
+              <a href={localizePath('/experience/', lang)}>{job.organization}</a>
+              <span>{job.role[lang]}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    siteConfig.editorialLayout && (
+      <section class="mt-14">
+        <h2 class="section-title">{t('home.apps')}</h2>
+        <ul class="work-index">
+          {projects
+            .filter((p) => ['prinxora', 'prinvesta'].includes(p.id))
+            .map((p) => (
+              <li>
+                <a href={localizePath(`/projects/#${p.id}`, lang)}>{p.title[lang]}</a>
+              </li>
+            ))}
+        </ul>
       </section>
     )
   }
