@@ -6,9 +6,18 @@
 opening and compact expertise, industry and app indexes on Home. Identity and
 affiliation stay in the sidebar rather than repeating in the opening. The first
 biography paragraph is omitted on editorial Home because it repeats that identity.
-The remaining biography, robots, title rules, theme and intro animations remain.
+The remaining biography is available in a native expandable Background section.
+Robots, title rules, theme and intro animations remain. Expertise appears before
+the Master's project so visitors can identify the technical areas on first scroll.
 Paragraphs keep a comfortable text measure. `profile.overview` supplies the
 plain-language introduction. Skills come from `src/data/skills.json`.
+`profile.openingTitle` is the broad Home heading. The formal thesis title appears
+in its own doctoral section, without repeating the affiliation from the sidebar.
+Home uses a soft green-grey opening surface against the existing warm-white page
+(a quiet darker surface in dark mode). The opening surface drifts gently, while
+expertise and work indexes enter once as they reach the viewport. Text in the
+opening stays stationary. All new motion respects reduced-motion preferences.
+No robot guide is added and existing title borders never move with these effects.
 
 The CV leads with doctoral research and uses compact education/experience indexes.
 Full descriptions remain on their respective pages and the existing PDF downloads

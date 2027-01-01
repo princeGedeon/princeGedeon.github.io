@@ -33,6 +33,8 @@ const profileSchema = z.object({
   shortName: z.string(),
   /** Plain-language home introduction. */
   overview: L.optional(),
+  /** Broad home heading, separate from the formal doctoral thesis title. */
+  openingTitle: L.optional(),
   headline: L,
   affiliation: L,
   /** Institution, research team and doctoral-school links displayed with the identity. */

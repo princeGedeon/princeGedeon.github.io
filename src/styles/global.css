@@ -214,11 +214,34 @@ html.intro [data-intro] {
   max-width: 78ch;
 }
 .research-opening {
-  padding: 0.5rem 0 1.75rem;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: #edf2ee;
+  border-radius: 12px;
+}
+.research-opening::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -20% -15%;
+  background: linear-gradient(115deg, transparent 25%, #dfeae3 62%, #e6edf3 100%);
+  opacity: 0.7;
+  pointer-events: none;
+  animation: opening-surface 14s ease-in-out infinite alternate;
+}
+@keyframes opening-surface {
+  from {
+    transform: translateX(-3%) translateY(0);
+  }
+  to {
+    transform: translateX(3%) translateY(-2%);
+  }
 }
 .opening-title {
   max-width: 21ch;
-  font-size: clamp(2.5rem, 4.1vw, 4.25rem);
+  font-size: clamp(2rem, 2.7vw, 2.8rem);
   line-height: 1.07;
   letter-spacing: -0.045em;
   text-wrap: balance;
@@ -226,7 +249,7 @@ html.intro [data-intro] {
 .opening-description {
   max-width: 60ch;
   margin-top: 1.5rem;
-  font-size: clamp(1.0625rem, 1.25vw, 1.25rem);
+  font-size: clamp(1.0625rem, 1.1vw, 1.125rem);
   line-height: 1.65;
 }
 .opening-expertise {
@@ -236,6 +259,50 @@ html.intro [data-intro] {
   margin-top: 1.5rem;
   font-size: 0.9rem;
   color: var(--color-stone-600);
+}
+.background-details summary {
+  cursor: pointer;
+  width: fit-content;
+  color: var(--color-accent);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding-block: 0.35rem;
+}
+.background-details summary::after {
+  content: ' +';
+}
+.background-details[open] summary::after {
+  content: ' −';
+}
+[data-theme='dark'] .background-details summary {
+  color: var(--color-accent-dark);
+}
+[data-theme='dark'] .research-opening {
+  background: #1d2320;
+}
+[data-theme='dark'] .research-opening::before {
+  background: linear-gradient(115deg, transparent 25%, #26332b 62%, #253037 100%);
+}
+.expertise-list > div {
+  transition: background-color 180ms ease-out;
+}
+.expertise-list > div:hover {
+  background-color: color-mix(in srgb, var(--color-accent) 5%, transparent);
+}
+.work-index a {
+  transition:
+    color 180ms ease-out,
+    text-decoration-color 180ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .research-opening::before {
+    animation: none;
+  }
+}
+.editorial-site .doctoral-focus .research-title {
+  font-size: clamp(1.45rem, 2vw, 1.95rem);
+  max-width: 48ch;
 }
 .editorial-site .section-title {
   font-size: clamp(1.4rem, 1.8vw, 1.7rem);
@@ -324,12 +391,12 @@ html.intro [data-intro] {
 }
 @media (max-width: 639px) {
   .opening-title {
-    font-size: 2.4rem;
+    font-size: 2rem;
   }
   .expertise-list {
     grid-template-columns: 1fr;
   }
   .research-opening {
-    padding-top: 0;
+    padding: 1.25rem;
   }
 }

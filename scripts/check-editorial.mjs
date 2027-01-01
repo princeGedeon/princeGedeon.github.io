@@ -29,7 +29,7 @@ try {
       if (route === '/' || route === '/fr/') {
         assert.equal(await page.locator('.opening-actions a').count(), 0);
         assert.ok(
-          (await page.locator('.opening-title:visible').innerText()).match(/Navigation|navigation/),
+          (await page.locator('.opening-title:visible').innerText()).match(/Robotics|Robotique/),
         );
         assert.ok((await page.locator('.expertise-list').innerText()).includes('CleanRL'));
         assert.ok((await page.locator('.expertise-list').innerText()).includes('Stable Diffusion'));

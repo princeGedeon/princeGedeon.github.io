@@ -69,9 +69,11 @@ const thesis = projects.find((p) => p.featured);
     siteConfig.editorialLayout && (
       <section class="research-opening" data-intro>
         <h1 class="only-sidebar opening-title">
-          {research?.title[lang] ?? profile.headline[lang]}
+          {profile.openingTitle?.[lang] ?? profile.headline[lang]}
         </h1>
-        <h2 class="only-hero opening-title">{research?.title[lang] ?? profile.headline[lang]}</h2>
+        <h2 class="only-hero opening-title">
+          {profile.openingTitle?.[lang] ?? profile.headline[lang]}
+        </h2>
         <p class="opening-description">{profile.overview?.[lang] ?? profile.seeking[lang]}</p>
         <ul class="opening-expertise" aria-label={t('home.interests')}>
           {profile.pillars.map((p) => (
@@ -95,9 +97,18 @@ const thesis = projects.find((p) => p.featured);
   }
   <section class="prose-tight mt-6" data-intro>
     {
-      (siteConfig.editorialLayout ? profile.bio[lang].slice(1) : profile.bio[lang]).map((para) => (
-        <p set:html={para} />
-      ))
+      siteConfig.editorialLayout ? (
+        <details class="background-details">
+          <summary>{t('home.background')}</summary>
+          <div class="mt-3">
+            {profile.bio[lang].slice(1).map((para) => (
+              <p set:html={para} />
+            ))}
+          </div>
+        </details>
+      ) : (
+        profile.bio[lang].map((para) => <p set:html={para} />)
+      )
     }
     <ul
       class:list={['mt-4 flex flex-wrap gap-1.5', siteConfig.editorialLayout && 'hidden']}
@@ -108,21 +119,39 @@ const thesis = projects.find((p) => p.featured);
   </section>
 
   {
-    research && !siteConfig.editorialLayout && (
-      <section class="mt-14" aria-labelledby="research-heading" data-intro>
+    research && (
+      <section class="doctoral-focus mt-12" aria-labelledby="research-heading" data-intro>
         <h2 id="research-heading" class="section-title">
           {research.heading[lang]}
         </h2>
         <p class="research-title" lang={lang}>
           {research.title[lang]}
         </p>
-        <p class="meta mt-2">{research.context[lang]}</p>
+        {!siteConfig.editorialLayout && <p class="meta mt-2">{research.context[lang]}</p>}
         <p class="mt-3">{research.summary[lang]}</p>
         <p class="mt-3 text-sm">
           <a class="link-arrow" href={localizePath('/research/', lang)}>
             {t('home.moreResearch')}
           </a>
         </p>
+      </section>
+    )
+  }
+
+  {
+    siteConfig.editorialLayout && (
+      <section class="mt-12">
+        <h2 class="section-title">{t('home.expertise')}</h2>
+        <dl class="expertise-list">
+          {skills
+            .filter((_, index) => [0, 1, 2, 3, 5, 6].includes(index))
+            .map((group) => (
+              <div>
+                <dt>{group.category[lang]}</dt>
+                <dd>{group.items.slice(0, 4).join(' · ')}</dd>
+              </div>
+            ))}
+        </dl>
       </section>
     )
   }
@@ -155,24 +184,6 @@ const thesis = projects.find((p) => p.featured);
             {t('home.viewProject')}
           </span>
         </a>
-      </section>
-    )
-  }
-
-  {
-    siteConfig.editorialLayout && (
-      <section class="mt-14">
-        <h2 class="section-title">{t('home.expertise')}</h2>
-        <dl class="expertise-list">
-          {skills
-            .filter((_, index) => [0, 1, 2, 3, 5, 6].includes(index))
-            .map((group) => (
-              <div>
-                <dt>{group.category[lang]}</dt>
-                <dd>{group.items.slice(0, 4).join(' · ')}</dd>
-              </div>
-            ))}
-        </dl>
       </section>
     )
   }
