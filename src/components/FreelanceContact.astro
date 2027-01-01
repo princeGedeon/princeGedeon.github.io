@@ -1,0 +1,39 @@
+---
+import { siteConfig } from '../config/site';
+import { profile } from '../data';
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const freelance = profile.freelance;
+const email = `${profile.email.user}@${profile.email.domain}`;
+const href = freelance
+  ? `mailto:${email}?subject=${encodeURIComponent(freelance.emailSubject[lang])}&body=${encodeURIComponent(freelance.emailBody[lang])}`
+  : `mailto:${email}`;
+---
+
+{
+  siteConfig.freelanceContact && freelance && (
+    <section id="freelance" class="mt-12">
+      <h2 class="section-title">{t('contact.freelance')}</h2>
+      <p class="max-w-prose">{freelance.intro[lang]}</p>
+      <dl class="service-list mt-6">
+        {freelance.services.map((service) => (
+          <div class="content-entry">
+            <dt class="font-semibold">{service.title[lang]}</dt>
+            <dd class="mt-2">{service.summary[lang]}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="mt-6">
+        <a class="contact-project" href={href}>
+          {t('contact.project')}
+        </a>
+      </p>
+    </section>
+  )
+}

@@ -39,18 +39,22 @@
 
     // The reading surface stays fixed. Only inner index items enter, so title
     // borders and the robot's outer lanes never move with these reveals.
-    gsap.utils.toArray<HTMLElement>('.expertise-list, .work-index').forEach((list) => {
-      gsap.from(list.children, {
-        opacity: 0,
-        y: 10,
-        duration: 0.5,
-        ease: 'power2.out',
-        stagger: 0.055,
-        immediateRender: false,
-        clearProps: 'opacity,transform',
-        scrollTrigger: { trigger: list, start: 'top 88%', once: true },
+    gsap.utils
+      .toArray<HTMLElement>(
+        '.expertise-list, .work-index, .experience-list, .research-projects, .service-list',
+      )
+      .forEach((list) => {
+        gsap.from(list.children, {
+          opacity: 0,
+          y: 10,
+          duration: 0.5,
+          ease: 'power2.out',
+          stagger: 0.055,
+          immediateRender: false,
+          clearProps: 'opacity,transform',
+          scrollTrigger: { trigger: list, start: 'top 88%', once: true },
+        });
       });
-    });
   });
 
   // Reduced motion: never leave the intro blocks hidden.

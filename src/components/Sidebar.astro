@@ -1,10 +1,11 @@
 ---
+import PinIcon from '~icons/fa-solid/map-marker-alt';
+
 import { profile } from '../data';
 import type { Lang } from '../i18n/ui';
 import { asset, available, useTranslations } from '../i18n/utils';
-import SocialIcons from './SocialIcons.astro';
 import Affiliations from './Affiliations.astro';
-import PinIcon from '~icons/fa-solid/map-marker-alt';
+import SocialIcons from './SocialIcons.astro';
 
 interface Props {
   lang: Lang;
@@ -21,7 +22,7 @@ const initials = profile.name
 const cvs = (['en', 'fr'] as const).filter((l) => available(profile.cv[l]));
 ---
 
-<aside class="mb-8 md:mb-0">
+<aside class="profile-sidebar mb-8 md:mb-0">
   <div class="flex items-start gap-4 md:block">
     {
       hasPhoto ? (

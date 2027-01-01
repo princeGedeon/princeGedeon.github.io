@@ -1,5 +1,6 @@
 ---
 import EmailLink from '../components/EmailLink.astro';
+import FreelanceContact from '../components/FreelanceContact.astro';
 import SocialIcons from '../components/SocialIcons.astro';
 import { profile } from '../data';
 import type { Lang } from '../i18n/ui';
@@ -15,12 +16,16 @@ const t = useTranslations(lang);
 ---
 
 <Base lang={lang} path="/contact/" title={t('contact.title')} description={t('contact.desc')}>
-  <p>{profile.seeking[lang]}</p>
-  <p class="mt-3">{t('contact.intro')}</p>
-  <div class="mt-3">
-    <EmailLink lang={lang} />
-  </div>
-  <p class="meta mt-3">{profile.affiliation[lang]} · {profile.location[lang]}</p>
+  <section>
+    <h2 class="section-title">{t('contact.research')}</h2>
+    <div class="research-brief">
+      <p>{t('contact.researchIntro')}</p>
+      <div class="mt-4"><EmailLink lang={lang} /></div>
+      <p class="meta mt-4">{profile.location[lang]}</p>
+    </div>
+  </section>
+
+  <FreelanceContact lang={lang} />
 
   <section class="mt-12">
     <h2 class="section-title">{t('contact.elsewhere')}</h2>

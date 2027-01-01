@@ -1,5 +1,19 @@
 # Customization Guide
 
+## Freelance contact and quiet surfaces
+
+`src/config/site.ts` → `freelanceContact` enables the secondary freelance note on
+Home and the service section at `/contact/#freelance`, in both languages. Edit
+`profile.freelance` for the service descriptions and the prefilled email subject
+and body. No form backend, prices or availability promises are added. Research
+remains first on Home and Contact. Set the flag to false to hide this section.
+
+The editorial layout uses named surface tokens for the profile rail, page headers,
+research summary and experience rows. Warm and cool light tints have matching dark
+variants. Hover and keyboard focus change the surface, not the title-rule geometry.
+The existing robot lanes and borders stay intact. New list entrances respect
+reduced motion. The shared Cloudflare beacon remains unchanged.
+
 ## Editorial layout and GitHub profile
 
 `src/config/site.ts` → `editorialLayout` enables the wider 1320px shell, a doctoral

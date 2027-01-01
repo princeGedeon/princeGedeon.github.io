@@ -1,6 +1,47 @@
 {
   "name": "Prince Gédéon GUEDJE",
   "shortName": "Prince G. Guedje",
+  "freelance": {
+    "intro": {
+      "en": "Alongside my research, I take on freelance projects in automation, applied AI and application development. Tell me what you want to build and which tools you already use.",
+      "fr": "En parallèle de mes recherches, je réalise des projets freelance en automatisation, IA appliquée et développement d’applications. Décris-moi ce que tu souhaites construire et les outils que tu utilises déjà."
+    },
+    "services": [
+      {
+        "title": { "en": "n8n automation", "fr": "Automatisation n8n" },
+        "summary": {
+          "en": "Workflows to connect tools, process documents and automate recurring tasks.",
+          "fr": "Workflows pour relier des outils, traiter des documents et automatiser les tâches récurrentes."
+        }
+      },
+      {
+        "title": { "en": "Applied AI & agents", "fr": "IA appliquée et agents" },
+        "summary": {
+          "en": "Integration of existing language and vision-language models into document workflows and AI assistants.",
+          "fr": "Intégration de LLM et de modèles vision-langage existants dans des traitements documentaires et des assistants IA."
+        }
+      },
+      {
+        "title": { "en": "Application development", "fr": "Développement d’applications" },
+        "summary": {
+          "en": "Desktop and mobile applications, APIs and tools designed around a specific need.",
+          "fr": "Applications pour ordinateur et mobile, API et outils conçus autour d’un besoin précis."
+        }
+      },
+      {
+        "title": { "en": "Deployment & DevOps", "fr": "Déploiement et DevOps" },
+        "summary": {
+          "en": "Containerisation with Docker and deployment automation for applications and data workflows.",
+          "fr": "Conteneurisation avec Docker et automatisation du déploiement d’applications et de workflows de données."
+        }
+      }
+    ],
+    "emailSubject": { "en": "Freelance project enquiry", "fr": "Demande de projet freelance" },
+    "emailBody": {
+      "en": "Hi Prince,\n\nProject:\nCurrent tools:\nGoal:\nPreferred timeline:\n",
+      "fr": "Bonjour Prince,\n\nProjet :\nOutils actuels :\nObjectif :\nCalendrier souhaité :\n"
+    }
+  },
   "openingTitle": {
     "en": "Robotics, learning & applied AI",
     "fr": "Robotique, apprentissage et IA appliquée"

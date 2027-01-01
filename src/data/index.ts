@@ -35,6 +35,15 @@ const profileSchema = z.object({
   overview: L.optional(),
   /** Broad home heading, separate from the formal doctoral thesis title. */
   openingTitle: L.optional(),
+  /** Optional independent services, shown separately from doctoral research. */
+  freelance: z
+    .object({
+      intro: L,
+      services: z.array(z.object({ title: L, summary: L })),
+      emailSubject: L,
+      emailBody: L,
+    })
+    .optional(),
   headline: L,
   affiliation: L,
   /** Institution, research team and doctoral-school links displayed with the identity. */

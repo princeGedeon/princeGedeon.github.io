@@ -21,22 +21,22 @@ const previous = projects.filter((p) => p.featured);
         <h2 id="doctoral" class="section-title">
           {research.heading[lang]}
         </h2>
-        <p class="research-title" lang="en">
-          {research.title.en}
-        </p>
-        {lang !== 'en' && <p class="meta mt-1">{research.title[lang]}</p>}
-        <p class="meta mt-2">{research.context[lang]}</p>
-        <p class="mt-4 max-w-prose">{research.summary[lang]}</p>
+        <div class="research-brief">
+          <p class="research-title" lang={lang}>
+            {research.title[lang]}
+          </p>
+          <p class="mt-4 max-w-prose">{research.summary[lang]}</p>
+        </div>
       </section>
     )
   }
 
   <section class="mt-12">
     <h2 class="section-title">{t('research.interests')}</h2>
-    <ul class="grid gap-x-10 gap-y-4 sm:grid-cols-2">
+    <ul class="research-interests grid gap-x-10 gap-y-4 sm:grid-cols-2">
       {
         profile.researchInterests.map((i) => (
-          <li>
+          <li class="content-entry">
             <p class="font-semibold text-stone-900 dark:text-slate-100">{i[lang]}</p>
             {i.children && (
               <ul class="mt-1 list-disc pl-5 text-sm text-stone-600 dark:text-slate-400">
@@ -56,9 +56,9 @@ const previous = projects.filter((p) => p.featured);
       <section class="mt-12">
         <h2 class="section-title">{t('research.previous')}</h2>
         <p class="meta -mt-2 mb-4">{t('research.previousDesc')}</p>
-        <ul class="space-y-4">
+        <ul class="research-projects space-y-4">
           {previous.map((p) => (
-            <li>
+            <li class="content-entry">
               <a
                 href={localizePath(`/projects/#${p.id}`, lang)}
                 class="font-semibold text-stone-900 dark:text-slate-100"

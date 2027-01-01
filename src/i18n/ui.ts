@@ -137,6 +137,12 @@ export const ui = {
     'contact.desc': 'How to reach me.',
     'contact.intro': 'The best way to reach me is by email.',
     'contact.elsewhere': 'Elsewhere',
+    'contact.research': 'Research & collaborations',
+    'contact.researchIntro':
+      'For questions about my research, scientific collaborations or a discussion about robotics, email me.',
+    'contact.freelance': 'Freelance projects',
+    'contact.project': 'Tell me about your project',
+    'contact.serviceDetails': 'Services & contact',
 
     'email.copy': 'Copy address',
     'email.copied': 'Copied!',
@@ -262,6 +268,12 @@ export const ui = {
     'contact.desc': 'Comment me joindre.',
     'contact.intro': 'Le plus simple est de m’écrire par e-mail.',
     'contact.elsewhere': 'Ailleurs',
+    'contact.research': 'Recherche et collaborations',
+    'contact.researchIntro':
+      'Pour une question sur mes recherches, une collaboration scientifique ou un échange autour de la robotique, écris-moi par email.',
+    'contact.freelance': 'Projets freelance',
+    'contact.project': 'Décrire mon projet',
+    'contact.serviceDetails': 'Services et contact',
 
     'email.copy': "Copier l'adresse",
     'email.copied': 'Copié !',
