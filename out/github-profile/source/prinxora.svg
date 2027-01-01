@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="300" viewBox="0 0 780 300" role="img" aria-labelledby="title">
+  <title id="title">Prinxora. Personal workspace. Projects, notes and planning.</title>
+  <rect width="780" height="300" rx="24" fill="#20232b"/>
+  <g transform="translate(490 40)"><rect width="225" height="211" rx="16" fill="#171b20" stroke="#4b5661"/><path d="M14 42H211M80 52V191M151 52V191" stroke="#394550"/><g fill="#b39bff"><rect x="14" y="58" width="56" height="48" rx="6"/><rect x="89" y="113" width="52" height="60" rx="6"/></g><rect x="161" y="58" width="50" height="46" rx="6" fill="#ccf46b"/><g stroke="#c5c8d0" stroke-width="3" stroke-linecap="round"><path d="M21 23H51M24 76H55M24 86H43M98 133H129M98 145H119"/></g></g>
+  <g font-family="Inter,Arial,sans-serif"><text x="34" y="59" font-size="20" fill="#b39bff">Personal application</text><text x="32" y="136" font-size="64" font-weight="700" fill="#f5f6ef">Prinxora</text><text x="34" y="182" font-size="25" fill="#d9dce0">Projects, notes &amp; planning.</text><text x="34" y="247" font-size="21" fill="#b5bfca">Flutter · Local data · Optional AI</text></g>
+</svg>

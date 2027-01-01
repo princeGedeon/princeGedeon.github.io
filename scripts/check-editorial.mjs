@@ -27,9 +27,9 @@ try {
       );
       assert.equal(await page.locator('h1:visible').count(), 1);
       if (route === '/' || route === '/fr/') {
-        assert.equal(await page.locator('.opening-actions a').count(), 4);
+        assert.equal(await page.locator('.opening-actions a').count(), 0);
         assert.ok(
-          (await page.locator('.opening-title:visible').innerText()).match(/PhD|Doctorant/),
+          (await page.locator('.opening-title:visible').innerText()).match(/Navigation|navigation/),
         );
         assert.ok((await page.locator('.expertise-list').innerText()).includes('CleanRL'));
         assert.ok((await page.locator('.expertise-list').innerText()).includes('Stable Diffusion'));

@@ -23,7 +23,7 @@ J’étudie comment les robots peuvent anticiper les déplacements des personnes
 
 <a href="https://princegedeon.github.io/fr/research/"><img src="assets/research.svg" width="1200" alt="Recherche doctorale : navigation proactive autour de personnes. Illustration conceptuelle, pas un résultat expérimental." /></a>
 
-## Travaux sélectionnés
+<h2><img src="assets/work-heading-fr.svg" width="400" alt="Travaux sélectionnés" /></h2>
 
 <p>
   <a href="https://princegedeon.github.io/fr/projects/#marl-uav-mapping"><img src="assets/uav-mapping.svg" width="390" alt="Mémoire de Master. Cartographie coopérative par drones sous contraintes d’énergie et de communication. Dec-POMDP, MAPPO, ROS 2 et Gazebo." /></a>
@@ -32,7 +32,7 @@ J’étudie comment les robots peuvent anticiper les déplacements des personnes
 
 [Cartographie coopérative par drones](https://princegedeon.github.io/fr/projects/#marl-uav-mapping), mémoire de Master à l’Université Clermont Auvergne. [NextVision](https://doi.org/10.1007/978-981-97-5441-0_24), coécrit avec Vinasetan Ratheil Houndji et publié à ICICT 2024 chez Springer.
 
-## Applications personnelles
+<h2><img src="assets/apps-heading-fr.svg" width="400" alt="Applications personnelles" /></h2>
 
 <p>
   <a href="https://github.com/princeGedeon/prinxora"><img src="assets/prinxora.svg" width="390" alt="Prinxora : projets, notes et planning. Flutter, données locales et IA optionnelle. Illustration conceptuelle de l’interface." /></a>
@@ -42,7 +42,7 @@ J’étudie comment les robots peuvent anticiper les déplacements des personnes
 **[Prinxora](https://github.com/princeGedeon/prinxora)** · Projets, tâches, notes et planning. Données locales, assistant IA optionnel. [Versions](https://github.com/princeGedeon/prinxora/releases)  
 **[Prinvesta](https://github.com/princeGedeon/prinvesta)** · Finances personnelles, budgets, dîme et dons. Plusieurs comptes et devises. [Versions](https://github.com/princeGedeon/prinvesta/releases)
 
-## Mes outils
+<h2><img src="assets/tools-heading-fr.svg" width="400" alt="Mes outils" /></h2>
 
 <p>
   <img src="assets/python.svg" height="38" alt="Python" />
@@ -56,6 +56,13 @@ J’étudie comment les robots peuvent anticiper les déplacements des personnes
 **Vision et IA appliquée** · PyTorch, YOLO, OpenCV, Stable Diffusion, VLMs.  
 **Agents et automatisation** · n8n, LangChain, CrewAI, workflows documentaires.<br />
 **Développement et DevOps** · Python, C/C++, Docker, Ansible, Terraform, Airflow, PostgreSQL.
+
+<details>
+<summary><b>Autres dépôts</b></summary>
+
+[Parcourir mes dépôts sur GitHub](https://github.com/princeGedeon?tab=repositories)
+
+</details>
 
 <details>
 <summary><b>Industrie, enseignement et parcours académique</b></summary>

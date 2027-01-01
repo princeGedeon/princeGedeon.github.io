@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-labelledby="title desc">
+  <title id="title">Prince Gédéon GUEDJE. AI and robotics.</title>
+  <desc id="desc">A compact green and blue identity banner with the name on one line and a gently animated robot.</desc>
+  <defs><linearGradient id="route" x1="820" y1="240" x2="1140" y2="45" gradientUnits="userSpaceOnUse"><stop stop-color="#86d6ae"/><stop offset="1" stop-color="#8db8f4"/></linearGradient></defs>
+  <style>
+    .robot-body { animation: hover 5s ease-in-out infinite; }
+    .eyes { animation: blink 7s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes hover { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    @keyframes blink { 0%,43%,47%,100% { transform: scaleY(1); } 45% { transform: scaleY(.15); } }
+    @media (prefers-reduced-motion: reduce) { .robot-body,.eyes { animation: none; } }
+  </style>
+  <rect width="1200" height="280" rx="18" fill="#191f24"/>
+  <g fill="#f3f6f4">
+    <text x="40" y="49" font-size="21" fill="#86d6ae">AI &amp; Robotics</text>
+    <text x="38" y="122" font-size="67" font-weight="700">Prince Gédéon GUEDJE</text>
+    <text x="40" y="174" font-size="24">Learning to navigate around people.</text>
+    <text x="40" y="236" font-size="20" fill="#b9c6c9">PhD Student · ACENTAURI · Inria Côte d’Azur</text>
+  </g>
+  <path d="M867 238H944Q987 238 987 195V173Q987 139 1024 139H1094Q1150 139 1150 85V55" fill="none" stroke="url(#route)" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="1150" cy="55" r="6" fill="#8db8f4"/>
+  <g transform="translate(956 55)"><g class="robot-body">
+    <ellipse cx="60" cy="142" rx="63" ry="10" fill="#11181b"/>
+    <rect x="-9" y="54" width="20" height="49" rx="10" fill="#8db8f4"/><rect x="109" y="54" width="20" height="49" rx="10" fill="#8db8f4"/>
+    <rect width="120" height="125" rx="29" fill="#2a353b" stroke="#76908e" stroke-width="2"/>
+    <rect x="13" y="16" width="94" height="57" rx="20" fill="#111b1f"/>
+    <g class="eyes" fill="#86d6ae"><circle cx="41" cy="43" r="7"/><circle cx="80" cy="43" r="7"/></g>
+    <path d="M50 61H70" stroke="#8db8f4" stroke-width="3" stroke-linecap="round"/>
+    <path d="M60 0V-15" stroke="#76908e" stroke-width="3"/><circle cx="60" cy="-20" r="5" fill="#86d6ae"/>
+    <rect x="43" y="94" width="34" height="4" rx="2" fill="#86d6ae"/>
+  </g></g>
+</svg>

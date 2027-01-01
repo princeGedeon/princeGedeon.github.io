@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="460" viewBox="0 0 780 460" role="img" aria-labelledby="title">
+  <title id="title">Cooperative UAV mapping. Master’s thesis.</title>
+  <rect width="780" height="460" rx="24" fill="#20232b"/>
+  <path d="M0 274L780 73M0 187L780 386" stroke="#3c414d" fill="none"/>
+  <g fill="#373b49" stroke="#5d566c" stroke-width="2"><path d="M460 162L525 130L578 158V248L510 279L460 252Z"/><path d="M571 79L629 49L686 79V176L626 204L571 179Z"/><path d="M623 249L681 218L738 249V312L678 343L623 313Z"/></g>
+  <g stroke="#b39bff" stroke-width="3" fill="none"><path d="M363 108Q495 36 566 100T711 204"/><path d="M375 117L496 180L683 137" stroke-dasharray="8 10"/></g>
+  <g transform="translate(363 108)" stroke="#ccf46b" stroke-width="4" fill="#20232b"><path d="M-27-12L27 12M-27 12L27-12"/><ellipse cx="-30" cy="-14" rx="15" ry="6"/><ellipse cx="30" cy="14" rx="15" ry="6"/><ellipse cx="-30" cy="14" rx="15" ry="6"/><ellipse cx="30" cy="-14" rx="15" ry="6"/><circle r="9"/></g>
+  <g font-family="Inter,Arial,sans-serif"><text x="34" y="58" font-size="21" fill="#b39bff">Master’s thesis</text><text x="32" y="309" font-size="51" fill="#f5f6ef" font-weight="700">Cooperative UAV</text><text x="32" y="365" font-size="51" fill="#f5f6ef" font-weight="700">mapping</text><text x="34" y="414" font-size="22" fill="#c8c5cf">Dec-POMDP · MAPPO · ROS 2 · Gazebo</text></g>
+  <path d="M696 374H739M723 358L740 374L723 390" fill="none" stroke="#b39bff" stroke-width="3"/>
+</svg>

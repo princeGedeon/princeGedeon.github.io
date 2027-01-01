@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="300" viewBox="0 0 780 300" role="img" aria-labelledby="title">
+  <title id="title">Prinvesta. Personal finance. Budgets, accounts and currencies.</title>
+  <rect width="780" height="300" rx="24" fill="#20232b"/>
+  <g transform="translate(490 40)"><rect width="225" height="211" rx="16" fill="#171b20" stroke="#4b5661"/><circle cx="108" cy="88" r="45" fill="none" stroke="#373e47" stroke-width="14"/><path d="M108 43A45 45 0 0 1 146 112" fill="none" stroke="#ffa66a" stroke-width="14"/><path d="M146 112A45 45 0 0 1 68 108" fill="none" stroke="#73d7dc" stroke-width="14"/><g fill="#ffa66a"><rect x="21" y="173" width="34" height="18" rx="3"/><rect x="68" y="155" width="34" height="36" rx="3"/><rect x="115" y="168" width="34" height="23" rx="3"/><rect x="162" y="142" width="34" height="49" rx="3"/></g></g>
+  <g font-family="Inter,Arial,sans-serif"><text x="34" y="59" font-size="20" fill="#ffa66a">Personal application</text><text x="32" y="136" font-size="64" font-weight="700" fill="#f5f6ef">Prinvesta</text><text x="34" y="182" font-size="25" fill="#d9dce0">Budgets, accounts &amp; currencies.</text><text x="34" y="247" font-size="21" fill="#b5bfca">Flutter · Personal finance</text></g>
+</svg>

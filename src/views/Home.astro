@@ -68,18 +68,11 @@ const thesis = projects.find((p) => p.featured);
   {
     siteConfig.editorialLayout && (
       <section class="research-opening" data-intro>
-        <p class="opening-affiliation">{profile.affiliation[lang]}</p>
-        <h1 class="only-sidebar opening-title">{profile.headline[lang]}</h1>
-        <h2 class="only-hero opening-title">{profile.headline[lang]}</h2>
+        <h1 class="only-sidebar opening-title">
+          {research?.title[lang] ?? profile.headline[lang]}
+        </h1>
+        <h2 class="only-hero opening-title">{research?.title[lang] ?? profile.headline[lang]}</h2>
         <p class="opening-description">{profile.overview?.[lang] ?? profile.seeking[lang]}</p>
-        <nav class="opening-actions" aria-label={t('home.explore')}>
-          <a class="opening-primary" href={localizePath('/research/', lang)}>
-            {t('nav.research')}
-          </a>
-          <a href={localizePath('/projects/', lang)}>{t('nav.projects')}</a>
-          <a href={localizePath('/experience/', lang)}>{t('nav.experience')}</a>
-          <a href={localizePath('/cv/', lang)}>{t('nav.cv')}</a>
-        </nav>
         <ul class="opening-expertise" aria-label={t('home.interests')}>
           {profile.pillars.map((p) => (
             <li>{p[lang]}</li>
@@ -101,7 +94,11 @@ const thesis = projects.find((p) => p.featured);
     )
   }
   <section class="prose-tight mt-6" data-intro>
-    {profile.bio[lang].map((para) => <p set:html={para} />)}
+    {
+      (siteConfig.editorialLayout ? profile.bio[lang].slice(1) : profile.bio[lang]).map((para) => (
+        <p set:html={para} />
+      ))
+    }
     <ul
       class:list={['mt-4 flex flex-wrap gap-1.5', siteConfig.editorialLayout && 'hidden']}
       aria-label={t('home.interests')}
@@ -111,7 +108,7 @@ const thesis = projects.find((p) => p.featured);
   </section>
 
   {
-    research && (
+    research && !siteConfig.editorialLayout && (
       <section class="mt-14" aria-labelledby="research-heading" data-intro>
         <h2 id="research-heading" class="section-title">
           {research.heading[lang]}

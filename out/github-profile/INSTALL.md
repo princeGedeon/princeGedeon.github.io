@@ -1,5 +1,14 @@
 # Installer le profil GitHub
 
+Typographie des visuels : **DM Serif Display et Lato**, converties en tracés SVG.
+Le rendu ne dépend donc pas des polices présentes chez le visiteur. Les titres
+des sections principales reprennent cette typographie. Le texte Markdown garde
+la police native de GitHub. Sources et crédits : `source/FONTS.md`.
+La bannière compacte garde le nom sur une ligne. La palette publiée est verte et
+bleue sur fond charbon. Le visuel doctoral anime un trajet autour de silhouettes
+humaines et de leurs espaces personnels. Les deux animations ont une version statique
+pour le mouvement réduit.
+
 Copier `README.md`, `README.fr.md` et le dossier `assets/` à la racine du dépôt
 public **princeGedeon/princeGedeon**. Ce dépôt spécial affiche son README sur le
 profil GitHub. Conserver les chemins relatifs des images et du lien de langue.

@@ -10,7 +10,6 @@ export const routes = [
   { key: 'projects', path: '/projects/' },
   { key: 'experience', path: '/experience/' },
   { key: 'education', path: '/education/' },
-  { key: 'cv', path: '/cv/' },
   { key: 'contact', path: '/contact/' },
 ] as const;
 

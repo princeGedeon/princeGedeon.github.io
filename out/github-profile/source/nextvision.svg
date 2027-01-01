@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="460" viewBox="0 0 780 460" role="img" aria-labelledby="title">
+  <title id="title">NextVision. Computer vision and NLP. ICICT 2024, Springer.</title>
+  <rect width="780" height="460" rx="24" fill="#20232b"/>
+  <rect x="340" y="35" width="397" height="211" rx="16" fill="#171b20" stroke="#52545c"/>
+  <g fill="#424750"><rect x="361" y="121" width="80" height="106"/><rect x="455" y="89" width="117" height="138"/><rect x="590" y="115" width="124" height="112"/></g>
+  <g fill="#aab1ba"><circle cx="501" cy="142" r="12"/><rect x="487" y="159" width="28" height="50" rx="12"/><circle cx="660" cy="154" r="10"/><rect x="648" y="170" width="24" height="43" rx="10"/></g>
+  <g fill="none" stroke="#ffa66a" stroke-width="3"><path d="M476 123H527V217H476Z"/><path d="M638 136H682V220H638Z"/></g>
+  <path d="M512 133L559 69H652" stroke="#73d7dc" stroke-width="2" fill="none"/>
+  <g font-family="Inter,Arial,sans-serif"><text x="34" y="58" font-size="21" fill="#ffa66a">ICICT 2024 · Springer</text><text x="32" y="314" font-size="61" fill="#f5f6ef" font-weight="700">NextVision</text><text x="34" y="363" font-size="27" fill="#e1e2e5">Computer vision meets language.</text><text x="34" y="414" font-size="22" fill="#c8c5cf">YOLO · ByteTrack · NLP</text></g>
+  <path d="M696 374H739M723 358L740 374L723 390" fill="none" stroke="#ffa66a" stroke-width="3"/>
+</svg>

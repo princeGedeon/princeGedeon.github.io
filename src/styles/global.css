@@ -216,11 +216,6 @@ html.intro [data-intro] {
 .research-opening {
   padding: 0.5rem 0 1.75rem;
 }
-.opening-affiliation {
-  font-size: 0.95rem;
-  color: var(--color-accent);
-  margin-bottom: 1rem;
-}
 .opening-title {
   max-width: 21ch;
   font-size: clamp(2.5rem, 4.1vw, 4.25rem);
@@ -233,27 +228,6 @@ html.intro [data-intro] {
   margin-top: 1.5rem;
   font-size: clamp(1.0625rem, 1.25vw, 1.25rem);
   line-height: 1.65;
-}
-.opening-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem 1.5rem;
-  margin-top: 1.75rem;
-}
-.opening-actions a {
-  font-weight: 500;
-  padding-block: 0.6rem;
-}
-.opening-actions .opening-primary {
-  background: var(--color-accent);
-  color: white;
-  padding: 0.65rem 1.25rem;
-  border-radius: 0.5rem;
-  text-decoration: none;
-}
-.opening-primary:hover {
-  background: var(--color-stone-800);
 }
 .opening-expertise {
   display: flex;
@@ -331,9 +305,6 @@ html.intro [data-intro] {
   color: var(--color-stone-600);
   font-size: 0.95rem;
 }
-[data-theme='dark'] .opening-affiliation {
-  color: var(--color-accent-dark);
-}
 [data-theme='dark'] .opening-expertise,
 [data-theme='dark'] .expertise-list dd,
 [data-theme='dark'] .work-index span {
@@ -341,13 +312,6 @@ html.intro [data-intro] {
 }
 [data-theme='dark'] .expertise-list dt {
   color: var(--color-slate-100);
-}
-[data-theme='dark'] .opening-primary {
-  background: var(--color-accent-dark);
-  color: var(--color-slate-900);
-}
-[data-theme='dark'] .opening-primary:hover {
-  background: var(--color-slate-100);
 }
 @media (min-width: 1440px) {
   .editorial-site .site-shell {
